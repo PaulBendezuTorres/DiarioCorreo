@@ -1,0 +1,305 @@
+import React, { useEffect, useRef } from 'react';
+import { useApp } from '../context/AppContext';
+import { MAIN_HERO_ARTICLE, SECTIONS, SUGGESTED_SEARCHES } from '../data/newsData';
+
+export const Header: React.FC = () => {
+  const {
+    activeSection,
+    activeRegion,
+    searchQuery,
+    isSearchDropdownOpen,
+    highContrast,
+    fontScale,
+    isReading,
+    navigateToPortada,
+    navigateToSection,
+    navigateToSearch,
+    setSearchQuery,
+    setIsSearchDropdownOpen,
+    setIsRegionModalOpen,
+    toggleHighContrast,
+    increaseFont,
+    decreaseFont,
+    toggleReading,
+  } = useApp();
+
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const searchWrapperRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        setIsSearchDropdownOpen(true);
+      } else if (e.key === 'Escape') {
+        setIsSearchDropdownOpen(false);
+        searchInputRef.current?.blur();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [setIsSearchDropdownOpen]);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (searchWrapperRef.current && !searchWrapperRef.current.contains(e.target as Node)) {
+        setIsSearchDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [setIsSearchDropdownOpen]);
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      navigateToSearch(searchQuery.trim());
+    }
+  };
+
+  return (
+    <header className="w-full relative z-40">
+      <a href="#main-content" className="skip-link">
+        Saltar al contenido principal
+      </a>
+
+      {/* Top utility bar */}
+      <div className="bg-[#1e1e1e] min-h-[52px] px-4 md:px-10 lg:px-[80px] py-1 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-[13px] text-white font-normal whitespace-nowrap">
+          Lima • Martes, 6 de octubre de 2026
+        </p>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={decreaseFont}
+            aria-label="Disminuir tamaño de texto"
+            title={`Tamaño actual: ${Math.round(fontScale * 100)}%`}
+            className="bg-[#1e1e1e] hover:bg-[#2d2d2d] border border-[#1e1e1e] hover:border-[#4b5563] text-white text-[14px] font-semibold h-[44px] min-w-[44px] px-[14px] rounded-[6px] cursor-pointer transition-colors"
+          >
+            A-
+          </button>
+          <button
+            type="button"
+            onClick={increaseFont}
+            aria-label="Aumentar tamaño de texto"
+            title={`Tamaño actual: ${Math.round(fontScale * 100)}%`}
+            className="bg-[#1e1e1e] hover:bg-[#2d2d2d] border border-[#1e1e1e] hover:border-[#4b5563] text-white text-[14px] font-semibold h-[44px] min-w-[44px] px-[14px] rounded-[6px] cursor-pointer transition-colors"
+          >
+            A+
+          </button>
+          <button
+            type="button"
+            onClick={toggleHighContrast}
+            aria-pressed={highContrast}
+            className={`h-[44px] min-w-[44px] px-[14px] rounded-[6px] text-[14px] font-semibold cursor-pointer transition-colors flex items-center justify-center ${highContrast
+                ? 'bg-[#ffd700] border-2 border-[#ffd700] text-[#1e1e1e]'
+                : 'bg-[#1e1e1e] hover:bg-[#2d2d2d] border border-[#1e1e1e] hover:border-[#4b5563] text-white'
+              }`}
+          >
+            Contraste ◐
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              toggleReading(
+                'hero-headline',
+                `${MAIN_HERO_ARTICLE.title}. ${MAIN_HERO_ARTICLE.summary}`
+              )
+            }
+            aria-pressed={isReading}
+            className={`h-[44px] min-w-[44px] px-[14px] rounded-[6px] text-[14px] font-semibold cursor-pointer transition-colors flex items-center gap-2 ${isReading
+                ? 'bg-[#d32f2f] border border-[#d32f2f] text-white'
+                : 'bg-[#1e1e1e] hover:bg-[#2d2d2d] border border-[#1e1e1e] hover:border-[#4b5563] text-white'
+              }`}
+          >
+            <img src="/assets/459fb.svg" alt="" className="w-[20px] h-[20px]" />
+            <span>{isReading ? 'Detener' : 'Escuchar'}</span>
+          </button>
+        </div>
+
+        <div className="hidden lg:flex items-center gap-3">
+          {isReading ? (
+            <div className="flex items-center gap-[3px] h-[24px]" aria-label="Lectura de audio activa">
+              {[10, 18, 24, 14, 20, 12, 22, 16, 10].map((h, idx) => (
+                <span
+                  key={idx}
+                  style={{ height: `${h}px`, animationDelay: `${idx * 0.1}s` }}
+                  className="w-[3px] rounded-[2px] bg-white animate-wave"
+                />
+              ))}
+            </div>
+          ) : (
+            <p className="text-[12px] font-medium text-[#9ca3af] whitespace-nowrap">
+              Pulsa Tab para navegar con el teclado
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* Brand + Search + Regions */}
+      <div
+        className={`min-h-[116px] px-4 md:px-10 lg:px-[80px] py-4 flex flex-wrap items-center justify-between gap-4 lg:gap-6 transition-colors ${highContrast ? 'bg-[#1e1e1e]' : 'bg-white'
+          }`}
+      >
+        <button
+          type="button"
+          onClick={navigateToPortada}
+          className="flex flex-col items-start text-left cursor-pointer shrink-0 bg-transparent border-0 p-0"
+          aria-label="Ir a la portada de Diario Correo"
+        >
+          <span
+            className={`font-black italic leading-none text-[42px] md:text-[54px] tracking-tight ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'
+              }`}
+          >
+            CORREO
+          </span>
+          <span
+            className={`font-bold text-[10px] tracking-[0.04em] mt-[3px] ${highContrast ? 'text-white' : 'text-[#111827]'
+              }`}
+          >
+            EL DIARIO DE LA GENTE
+          </span>
+        </button>
+
+        {/* Search box with dropdown */}
+        <div ref={searchWrapperRef} className="relative flex-1 max-w-[550px] min-w-[240px]">
+          <form
+            onSubmit={handleSearchSubmit}
+            className={`flex items-center gap-[12px] h-[50px] px-[16px] rounded-[6px] border transition-colors ${highContrast
+                ? 'bg-[#1e1e1e] border-[#bfc3ca]'
+                : isSearchDropdownOpen
+                  ? 'bg-white border-[#d32f2f] ring-1 ring-[#d32f2f]/20'
+                  : 'bg-white border-[#dce0e6]'
+              }`}
+          >
+            <img
+              src="/assets/f70bb.svg"
+              alt=""
+              className={`w-[20px] h-[20px] shrink-0 ${highContrast ? 'invert' : ''}`}
+            />
+            <input
+              ref={searchInputRef}
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onFocus={() => setIsSearchDropdownOpen(true)}
+              placeholder="Buscar noticias..."
+              aria-label="Buscar noticias"
+              className={`flex-1 min-w-0 bg-transparent border-0 outline-none text-[15px] ${highContrast
+                  ? 'text-white placeholder:text-[#d1d5db]'
+                  : 'text-[#111827] placeholder:text-[#596273]'
+                }`}
+            />
+            <kbd
+              className={`hidden sm:inline-flex items-center px-[9px] py-[5px] rounded-[4px] text-[11px] font-medium border ${highContrast
+                  ? 'bg-[#121212] border-[#bfc3ca] text-white'
+                  : 'bg-[#edf2f8] border-[#dce0e6] text-[#596273]'
+                }`}
+            >
+              Ctrl K
+            </kbd>
+          </form>
+
+          {isSearchDropdownOpen && (
+            <div
+              className={`absolute left-0 right-0 top-[56px] rounded-[8px] border shadow-xl z-50 overflow-hidden ${highContrast
+                  ? 'bg-[#1e1e1e] border-[#bfc3ca]'
+                  : 'bg-white border-[#dce0e6]'
+                }`}
+            >
+              <div
+                className={`px-4 py-2.5 text-[11px] font-bold tracking-wider uppercase border-b ${highContrast
+                    ? 'text-[#ffd700] border-[#374151]'
+                    : 'text-[#596273] border-[#edf2f8]'
+                  }`}
+              >
+                BÚSQUEDAS SUGERIDAS
+              </div>
+              <ul className="divide-y divide-[#edf2f8] dark:divide-[#374151]">
+                {SUGGESTED_SEARCHES.filter(
+                  (item) =>
+                    !searchQuery.trim() ||
+                    item.toLowerCase().includes(searchQuery.toLowerCase())
+                ).map((item) => (
+                  <li key={item}>
+                    <button
+                      type="button"
+                      onClick={() => navigateToSearch(item)}
+                      className={`w-full px-4 py-3 flex items-center justify-between text-left text-[14px] cursor-pointer transition-colors ${highContrast
+                          ? 'text-white hover:bg-[#2d2d2d]'
+                          : 'text-[#111827] hover:bg-[#f4f5f7]'
+                        }`}
+                    >
+                      <span className="flex items-center gap-3">
+                        <img
+                          src="/assets/f70bb.svg"
+                          alt=""
+                          className={`w-[16px] h-[16px] opacity-60 ${highContrast ? 'invert' : ''}`}
+                        />
+                        <span>{item}</span>
+                      </span>
+                      <img
+                        src="/assets/4b88a.svg"
+                        alt=""
+                        className={`w-[16px] h-[16px] opacity-60 ${highContrast ? 'invert' : ''}`}
+                      />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        {/* Region button */}
+        <button
+          type="button"
+          onClick={() => setIsRegionModalOpen(true)}
+          className={`h-[44px] min-w-[44px] px-[14px] rounded-[6px] border flex items-center gap-[8px] text-[14px] font-semibold cursor-pointer transition-colors shrink-0 ${highContrast
+              ? 'bg-[#ffd700] border-[#ffd700] text-[#1e1e1e]'
+              : 'bg-[#1a365d] hover:bg-[#142a4a] border-[#1a365d] text-white'
+            }`}
+        >
+          <img
+            src="/assets/fd0b7.svg"
+            alt=""
+            className={`w-[20px] h-[20px] ${highContrast ? 'invert' : ''}`}
+          />
+          <span>{activeRegion === 'Nacional' ? 'Ediciones ▾' : `${activeRegion} ▾`}</span>
+        </button>
+      </div>
+
+      {/* Sections Nav */}
+      <nav
+        aria-label="Secciones principales"
+        className={`h-[56px] px-4 md:px-10 lg:px-[80px] border-t border-b flex items-center gap-[28px] overflow-x-auto ${highContrast
+            ? 'bg-[#1e1e1e] border-[#bfc3ca]'
+            : 'bg-white border-[#dce0e6]'
+          }`}
+      >
+        {SECTIONS.map((sec) => {
+          const isActive = activeSection === sec;
+          return (
+            <button
+              key={sec}
+              type="button"
+              onClick={() => navigateToSection(sec)}
+              className={`h-[56px] flex items-center whitespace-nowrap text-[14px] cursor-pointer transition-colors border-b-[3px] shrink-0 bg-transparent ${isActive
+                  ? highContrast
+                    ? 'border-[#ffd700] text-[#ffd700] font-bold'
+                    : 'border-[#d32f2f] text-[#d32f2f] font-bold'
+                  : highContrast
+                    ? 'border-transparent text-[#ffd700] font-medium hover:text-white'
+                    : 'border-transparent text-[#1a365d] font-medium hover:text-[#d32f2f]'
+                }`}
+            >
+              {sec}
+            </button>
+          );
+        })}
+      </nav>
+    </header>
+  );
+};
