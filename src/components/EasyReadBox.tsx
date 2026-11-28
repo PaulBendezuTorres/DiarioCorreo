@@ -58,8 +58,20 @@ export const EasyReadBox: React.FC<EasyReadBoxProps> = ({ article }) => {
               : 'bg-white border-[#dce0e6] text-[#1a365d] hover:bg-[#edf2f8]'
           }`}
         >
-          <span aria-hidden="true">✨</span>
-          <span>{isOpen ? 'Ocultar lectura fácil' : 'Resumir noticia en lectura fácil (IA)'}</span>
+          <img
+            src="/assets/aca10.svg"
+            alt=""
+            className={`w-[16px] h-[16px] ${
+              isOpen
+                ? highContrast
+                  ? 'brightness-0'
+                  : 'invert'
+                : highContrast
+                ? 'invert'
+                : ''
+            }`}
+          />
+          <span>{isOpen ? 'Ocultar lectura fácil' : 'Resumir en lectura fácil'}</span>
         </button>
       </div>
 
@@ -80,7 +92,7 @@ export const EasyReadBox: React.FC<EasyReadBoxProps> = ({ article }) => {
                 highContrast ? 'text-[#ffd700]' : 'text-[#1a365d]'
               }`}
             >
-              ✨ Lectura Fácil — 3 puntos clave
+              Lectura Fácil — 3 puntos clave
             </span>
             {summary && (
               <span className={`text-[0.6875rem] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>

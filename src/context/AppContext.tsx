@@ -289,16 +289,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     const recognition = new SpeechRecognitionAPI();
     recognition.lang = 'es-PE';
-    recognition.interimResults = false;
+    recognition.continuous = true;
+    recognition.interimResults = true;
     recognition.maxAlternatives = 1;
 
     recognition.onstart = () => {
       setIsVoiceListening(true);
-      setVoiceFeedback('Escuchando comando... (ej. "Abrir Ica", "Activar contraste", "Escuchar noticia")');
+      setVoiceFeedback('Escuchando... di "Abrir Ica", "Activar contraste" o "Escuchar noticia"');
     };
 
     recognition.onresult = (event: any) => {
-      const transcript = event.results?.[0]?.[0]?.transcript || '';
+      const lastIdx = event.results.length - 1;
+      const resultItem = event.results[lastIdx];
+      const transcript = resultItem?.[0]?.transcript || '';
+
+      if (!resultItem?.isFinal) {
+        setVoiceFeedback(`Escuchando: "${transcript.trim()}"`);
+        return;
+      }
+
       const result = executeVoiceCommand(transcript, {
         setActiveRegion,
         setHighContrast,
@@ -317,15 +326,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         openRegionModal: () => setIsRegionModalOpen(true),
       });
       setVoiceFeedback(result.feedback);
-      setTimeout(() => setVoiceFeedback(null), 4500);
     };
 
     recognition.onerror = (event: any) => {
+      if (event.error === 'no-speech') {
+        setVoiceFeedback('No se detectó voz aún. Sigue hablando o pulsa Voz para detener.');
+        return;
+      }
       setIsVoiceListening(false);
       if (event.error === 'not-allowed') {
         setVoiceFeedback('Permiso de micrófono denegado. Habilítalo en el navegador.');
       } else {
-        setVoiceFeedback('No se detectó voz. Intenta de nuevo.');
+        setVoiceFeedback('Error de micrófono. Verifica tu dispositivo e intenta de nuevo.');
       }
       setTimeout(() => setVoiceFeedback(null), 4000);
     };
@@ -385,11 +397,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setHighContrast(false);
         setFontScale(1);
         setEasyReadMode(false);
+        stopReading();
         startVoiceListening();
-        toggleReading(
-          'hero-headline',
-          `${MAIN_HERO_ARTICLE.title} ${MAIN_HERO_ARTICLE.summary}`
-        );
       }
     },
     [startVoiceListening, stopReading, stopVoiceListening, toggleReading]

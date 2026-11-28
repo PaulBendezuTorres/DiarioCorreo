@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { MAIN_HERO_ARTICLE, SECTIONS, SUGGESTED_SEARCHES } from '../data/newsData';
 
@@ -30,6 +30,8 @@ export const Header: React.FC = () => {
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const searchWrapperRef = useRef<HTMLDivElement>(null);
+  const profileWrapperRef = useRef<HTMLDivElement>(null);
+  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -50,6 +52,9 @@ export const Header: React.FC = () => {
     const handleClickOutside = (e: MouseEvent) => {
       if (searchWrapperRef.current && !searchWrapperRef.current.contains(e.target as Node)) {
         setIsSearchDropdownOpen(false);
+      }
+      if (profileWrapperRef.current && !profileWrapperRef.current.contains(e.target as Node)) {
+        setIsProfileMenuOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -108,21 +113,11 @@ export const Header: React.FC = () => {
             onClick={increaseFont}
             disabled={fontScale >= 2.0}
             aria-label="Aumentar tamaño de texto"
-            title={`Tamaño actual: ${Math.round(fontScale * 100)}%`}
+            title={`Texto ampliado: ${Math.round(fontScale * 100)}%`}
             className="bg-[#1e1e1e] hover:bg-[#2d2d2d] disabled:opacity-40 border border-[#1e1e1e] hover:border-[#4b5563] text-white text-[14px] font-semibold h-[40px] sm:h-[44px] min-w-[44px] px-[12px] sm:px-[14px] rounded-[6px] cursor-pointer transition-colors"
           >
-            A+
+            A+{fontScale !== 1 ? ` ${Math.round(fontScale * 100)}%` : ''}
           </button>
-          <span
-            className={`text-[12px] font-medium px-2 py-1 rounded ${
-              fontScale > 1
-                ? 'bg-[#ffd700] text-[#111827] font-semibold'
-                : 'text-[#d1d5db]'
-            }`}
-            aria-live="polite"
-          >
-            Texto ampliado{fontScale !== 1 ? `: ${Math.round(fontScale * 100)}%` : ''}
-          </span>
           <button
             type="button"
             onClick={toggleHighContrast}
@@ -158,13 +153,83 @@ export const Header: React.FC = () => {
             aria-label="Activar comandos por voz"
             title='Prueba decir: "Abrir Ica", "Activar contraste" o "Escuchar noticia"'
             className={`h-[44px] min-w-[44px] px-[14px] rounded-[6px] text-[14px] font-semibold cursor-pointer transition-colors flex items-center gap-2 ${isVoiceListening
-                ? 'bg-[#d32f2f] border border-[#ffd700] text-white animate-pulse'
+                ? 'bg-[#d32f2f] border border-[#ffd700] text-white'
                 : 'bg-[#1e1e1e] hover:bg-[#2d2d2d] border border-[#1e1e1e] hover:border-[#4b5563] text-white'
               }`}
           >
             <img src="/assets/eb2ab.svg" alt="" className="w-[18px] h-[18px]" />
-            <span>{isVoiceListening ? 'Escuchando...' : 'Voz'}</span>
+            <span>{isVoiceListening ? 'Detener voz' : 'Voz'}</span>
           </button>
+
+          {/* Compact Adaptive Profiles Dropdown inside top bar */}
+          <div ref={profileWrapperRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setIsProfileMenuOpen((o) => !o)}
+              aria-expanded={isProfileMenuOpen}
+              aria-haspopup="menu"
+              className={`h-[44px] min-w-[44px] px-[14px] rounded-[6px] text-[14px] font-semibold cursor-pointer transition-colors flex items-center gap-1.5 ${
+                activeProfile !== 'normal'
+                  ? 'bg-[#ffd700] border border-[#ffd700] text-[#1e1e1e]'
+                  : 'bg-[#1e1e1e] hover:bg-[#2d2d2d] border border-[#1e1e1e] hover:border-[#4b5563] text-white'
+              }`}
+            >
+              <span>
+                {activeProfile === 'baja-vision'
+                  ? 'Baja Visión'
+                  : activeProfile === 'lectura-facil'
+                  ? 'Lectura Fácil'
+                  : activeProfile === 'manos-libres'
+                  ? 'Manos Libres'
+                  : 'Perfiles ▾'}
+              </span>
+            </button>
+
+            {isProfileMenuOpen && (
+              <div
+                role="menu"
+                aria-label="Perfiles adaptativos"
+                className={`absolute right-0 top-[48px] w-[240px] rounded-[8px] border shadow-xl z-50 overflow-hidden ${
+                  highContrast
+                    ? 'bg-[#121212] border-[#ffd700] text-white'
+                    : 'bg-white border-[#dce0e6] text-[#111827]'
+                }`}
+              >
+                {(
+                  [
+                    { id: 'baja-vision', title: 'Baja Visión', desc: 'Contraste 14:1 y texto 150%' },
+                    { id: 'lectura-facil', title: 'Lectura Fácil', desc: 'Resumen IA y vista limpia' },
+                    { id: 'manos-libres', title: 'Manos Libres', desc: 'Control por voz nativo' },
+                    { id: 'normal', title: 'Estándar', desc: 'Restablecer configuración' },
+                  ] as const
+                ).map((item) => {
+                  const isSelected = activeProfile === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={isSelected}
+                      onClick={() => {
+                        applyAdaptiveProfile(item.id);
+                        setIsProfileMenuOpen(false);
+                      }}
+                      className={`w-full px-4 py-2.5 text-left border-b last:border-b-0 cursor-pointer transition-colors ${
+                        highContrast
+                          ? `border-[#374151] ${isSelected ? 'bg-[#ffd700] text-[#000000]' : 'hover:bg-[#1e1e1e]'}`
+                          : `border-[#edf2f8] ${isSelected ? 'bg-[#edf2f8] text-[#1a365d]' : 'hover:bg-[#f4f5f7]'}`
+                      }`}
+                    >
+                      <p className="text-[13px] font-bold">{item.title}</p>
+                      <p className={`text-[11px] ${isSelected && highContrast ? 'text-[#1e1e1e]' : highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
+                        {item.desc}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="hidden lg:flex items-center gap-3">
@@ -190,67 +255,16 @@ export const Header: React.FC = () => {
         <div
           role="status"
           aria-live="polite"
-          className={`px-4 md:px-10 lg:px-[80px] py-2 text-[13px] font-medium flex items-center justify-between gap-3 border-b ${
+          className={`px-4 md:px-10 lg:px-[80px] py-2 text-[13px] font-medium flex items-center gap-2.5 border-b ${
             highContrast
               ? 'bg-[#121212] border-[#ffd700] text-[#ffd700]'
               : 'bg-[#1a365d] border-[#1a365d] text-white'
           }`}
         >
-          <span>🎙️ {voiceFeedback}</span>
+          <img src="/assets/eb2ab.svg" alt="" className="w-[16px] h-[16px] shrink-0" />
+          <span>{voiceFeedback}</span>
         </div>
       )}
-
-      {/* 1-Click Adaptive Profiles Bar */}
-      <div
-        className={`px-4 md:px-10 lg:px-[80px] py-2 border-b flex flex-wrap items-center gap-2 text-[12px] ${
-          highContrast
-            ? 'bg-[#121212] border-[#374151] text-white'
-            : 'bg-[#f4f5f7] border-[#dce0e6] text-[#111827]'
-        }`}
-      >
-        <span className="font-semibold mr-1">Perfiles adaptativos (1 clic):</span>
-        {(
-          [
-            { id: 'baja-vision', label: '👁️ Baja Visión (14:1 + 150%)' },
-            { id: 'lectura-facil', label: '📖 Lectura Fácil (IA + Limpia)' },
-            { id: 'manos-libres', label: '🎙️ Manos Libres (Voz + Audio)' },
-          ] as const
-        ).map((prof) => {
-          const isActive = activeProfile === prof.id;
-          return (
-            <button
-              key={prof.id}
-              type="button"
-              onClick={() => applyAdaptiveProfile(isActive ? 'normal' : prof.id)}
-              aria-pressed={isActive}
-              className={`min-h-[34px] px-3 py-1 rounded-full border font-semibold cursor-pointer transition-colors ${
-                isActive
-                  ? highContrast
-                    ? 'bg-[#ffd700] border-[#ffd700] text-[#000000]'
-                    : 'bg-[#d32f2f] border-[#d32f2f] text-white'
-                  : highContrast
-                  ? 'bg-[#1e1e1e] border-[#bfc3ca] text-white hover:border-[#ffd700]'
-                  : 'bg-white border-[#dce0e6] text-[#1a365d] hover:border-[#1a365d]'
-              }`}
-            >
-              {prof.label}
-            </button>
-          );
-        })}
-        {activeProfile !== 'normal' && (
-          <button
-            type="button"
-            onClick={() => applyAdaptiveProfile('normal')}
-            className={`min-h-[34px] px-3 py-1 rounded-full border font-semibold cursor-pointer ${
-              highContrast
-                ? 'border-[#ffd700] text-[#ffd700] bg-transparent'
-                : 'border-[#dce0e6] text-[#596273] bg-white hover:text-[#111827]'
-            }`}
-          >
-            Restablecer
-          </button>
-        )}
-      </div>
 
       {/* Brand + Search + Regions */}
       <div
