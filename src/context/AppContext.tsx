@@ -24,6 +24,7 @@ interface AppContextType {
   readingTotalSec: number;
   isVoiceListening: boolean;
   voiceFeedback: string | null;
+  easyReadMode: boolean;
   savedIds: string[];
   navigateToPortada: () => void;
   navigateToSection: (section: SectionName) => void;
@@ -43,6 +44,7 @@ interface AppContextType {
   toggleVoiceListening: () => void;
   startVoiceListening: () => void;
   stopVoiceListening: () => void;
+  setEasyReadMode: (val: boolean) => void;
   toggleSaved: (id: string) => void;
 }
 
@@ -68,6 +70,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const readingTotalSec = 240; // 04:00
   const [isVoiceListening, setIsVoiceListening] = useState<boolean>(false);
   const [voiceFeedback, setVoiceFeedback] = useState<string | null>(null);
+  const [easyReadMode, setEasyReadMode] = useState<boolean>(false);
   const [savedIds, setSavedIds] = useState<string[]>([]);
 
   const readingTimerRef = useRef<number | null>(null);
@@ -371,6 +374,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         readingTotalSec,
         isVoiceListening,
         voiceFeedback,
+        easyReadMode,
         savedIds,
         navigateToPortada,
         navigateToSection,
@@ -390,6 +394,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         toggleVoiceListening,
         startVoiceListening,
         stopVoiceListening,
+        setEasyReadMode,
         toggleSaved,
       }}
     >

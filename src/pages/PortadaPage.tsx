@@ -11,6 +11,7 @@ import {
 } from '../data/newsData';
 import { PodcastCard } from '../components/PodcastCard';
 import { WordHighlightText } from '../components/WordHighlightText';
+import { EasyReadBox } from '../components/EasyReadBox';
 
 export const PortadaPage: React.FC = () => {
   const {
@@ -220,6 +221,8 @@ export const PortadaPage: React.FC = () => {
                   </span>
                 )}
               </div>
+
+              <EasyReadBox article={heroArticle} />
             </div>
           </article>
 

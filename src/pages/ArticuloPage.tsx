@@ -8,6 +8,7 @@ import {
 } from '../data/newsData';
 import { PodcastCard } from '../components/PodcastCard';
 import { WordHighlightText } from '../components/WordHighlightText';
+import { EasyReadBox } from '../components/EasyReadBox';
 
 export const ArticuloPage: React.FC = () => {
   const {
@@ -171,6 +172,7 @@ export const ArticuloPage: React.FC = () => {
       {/* Main Content + Sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px] gap-[28px] lg:gap-[32px] items-start">
         <div className="flex flex-col gap-6">
+          <EasyReadBox article={selectedArticle} />
           <figure className="flex flex-col gap-2">
             <div className="rounded-[12px] overflow-hidden h-[220px] sm:h-[340px] md:h-[420px] w-full">
               <img
