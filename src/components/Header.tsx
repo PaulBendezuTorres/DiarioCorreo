@@ -11,6 +11,8 @@ export const Header: React.FC = () => {
     highContrast,
     fontScale,
     isReading,
+    isVoiceListening,
+    voiceFeedback,
     navigateToPortada,
     navigateToSection,
     navigateToSearch,
@@ -21,6 +23,7 @@ export const Header: React.FC = () => {
     increaseFont,
     decreaseFont,
     toggleReading,
+    toggleVoiceListening,
   } = useApp();
 
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -134,7 +137,7 @@ export const Header: React.FC = () => {
             onClick={() =>
               toggleReading(
                 'hero-headline',
-                `${MAIN_HERO_ARTICLE.title}. ${MAIN_HERO_ARTICLE.summary}`
+                `${MAIN_HERO_ARTICLE.title} ${MAIN_HERO_ARTICLE.summary}`
               )
             }
             aria-pressed={isReading}
@@ -145,6 +148,20 @@ export const Header: React.FC = () => {
           >
             <img src="/assets/459fb.svg" alt="" className="w-[20px] h-[20px]" />
             <span>{isReading ? 'Detener' : 'Escuchar'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={toggleVoiceListening}
+            aria-pressed={isVoiceListening}
+            aria-label="Activar comandos por voz"
+            title='Prueba decir: "Abrir Ica", "Activar contraste" o "Escuchar noticia"'
+            className={`h-[44px] min-w-[44px] px-[14px] rounded-[6px] text-[14px] font-semibold cursor-pointer transition-colors flex items-center gap-2 ${isVoiceListening
+                ? 'bg-[#d32f2f] border border-[#ffd700] text-white animate-pulse'
+                : 'bg-[#1e1e1e] hover:bg-[#2d2d2d] border border-[#1e1e1e] hover:border-[#4b5563] text-white'
+              }`}
+          >
+            <img src="/assets/eb2ab.svg" alt="" className="w-[18px] h-[18px]" />
+            <span>{isVoiceListening ? 'Escuchando...' : 'Voz'}</span>
           </button>
         </div>
 
@@ -166,6 +183,20 @@ export const Header: React.FC = () => {
           )}
         </div>
       </div>
+
+      {voiceFeedback && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`px-4 md:px-10 lg:px-[80px] py-2 text-[13px] font-medium flex items-center justify-between gap-3 border-b ${
+            highContrast
+              ? 'bg-[#121212] border-[#ffd700] text-[#ffd700]'
+              : 'bg-[#1a365d] border-[#1a365d] text-white'
+          }`}
+        >
+          <span>🎙️ {voiceFeedback}</span>
+        </div>
+      )}
 
       {/* Brand + Search + Regions */}
       <div

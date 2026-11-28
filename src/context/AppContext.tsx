@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react';
 import { ALL_ARTICLES, type ArticleItem, MAIN_HERO_ARTICLE, PODCAST_FEATURED, type PodcastEpisode, type SectionName } from '../data/newsData';
+import { executeVoiceCommand } from '../utils/voiceCommands';
 
 export type PageRoute = 'portada' | 'seccion' | 'articulo' | 'podcasts' | 'busqueda';
 
@@ -21,6 +22,8 @@ interface AppContextType {
   readingWordIndex: number;
   readingElapsedSec: number;
   readingTotalSec: number;
+  isVoiceListening: boolean;
+  voiceFeedback: string | null;
   savedIds: string[];
   navigateToPortada: () => void;
   navigateToSection: (section: SectionName) => void;
@@ -37,6 +40,9 @@ interface AppContextType {
   decreaseFont: () => void;
   toggleReading: (targetId: string, textToRead: string) => void;
   stopReading: () => void;
+  toggleVoiceListening: () => void;
+  startVoiceListening: () => void;
+  stopVoiceListening: () => void;
   toggleSaved: (id: string) => void;
 }
 
@@ -60,12 +66,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [readingWordIndex, setReadingWordIndex] = useState<number>(-1);
   const [readingElapsedSec, setReadingElapsedSec] = useState<number>(0);
   const readingTotalSec = 240; // 04:00
+  const [isVoiceListening, setIsVoiceListening] = useState<boolean>(false);
+  const [voiceFeedback, setVoiceFeedback] = useState<string | null>(null);
   const [savedIds, setSavedIds] = useState<string[]>([]);
 
   const readingTimerRef = useRef<number | null>(null);
   const clockTimerRef = useRef<number | null>(null);
   const wordIndexRef = useRef<number>(0);
   const wordsLengthRef = useRef<number>(0);
+  const recognitionRef = useRef<any>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-contrast', highContrast ? 'high' : 'normal');
@@ -247,6 +256,99 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setSavedIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
   }, []);
 
+  const stopVoiceListening = useCallback(() => {
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.stop();
+      } catch {
+        // ignore
+      }
+      recognitionRef.current = null;
+    }
+    setIsVoiceListening(false);
+  }, []);
+
+  const startVoiceListening = useCallback(() => {
+    const SpeechRecognitionAPI =
+      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+
+    if (!SpeechRecognitionAPI) {
+      setVoiceFeedback('Tu navegador no soporta reconocimiento de voz nativo (usa Chrome o Edge).');
+      setTimeout(() => setVoiceFeedback(null), 4500);
+      return;
+    }
+
+    stopVoiceListening();
+
+    const recognition = new SpeechRecognitionAPI();
+    recognition.lang = 'es-PE';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => {
+      setIsVoiceListening(true);
+      setVoiceFeedback('Escuchando comando... (ej. "Abrir Ica", "Activar contraste", "Escuchar noticia")');
+    };
+
+    recognition.onresult = (event: any) => {
+      const transcript = event.results?.[0]?.[0]?.transcript || '';
+      const result = executeVoiceCommand(transcript, {
+        setActiveRegion,
+        setHighContrast,
+        increaseFont,
+        decreaseFont,
+        startReadingCurrent: () => {
+          toggleReading(
+            'hero-headline',
+            `${MAIN_HERO_ARTICLE.title} ${MAIN_HERO_ARTICLE.summary}`
+          );
+        },
+        stopReading,
+        navigateToPortada,
+        navigateToSection,
+        navigateToSearch,
+        openRegionModal: () => setIsRegionModalOpen(true),
+      });
+      setVoiceFeedback(result.feedback);
+      setTimeout(() => setVoiceFeedback(null), 4500);
+    };
+
+    recognition.onerror = (event: any) => {
+      setIsVoiceListening(false);
+      if (event.error === 'not-allowed') {
+        setVoiceFeedback('Permiso de micrófono denegado. Habilítalo en el navegador.');
+      } else {
+        setVoiceFeedback('No se detectó voz. Intenta de nuevo.');
+      }
+      setTimeout(() => setVoiceFeedback(null), 4000);
+    };
+
+    recognition.onend = () => {
+      setIsVoiceListening(false);
+    };
+
+    recognitionRef.current = recognition;
+    recognition.start();
+  }, [
+    stopVoiceListening,
+    setActiveRegion,
+    increaseFont,
+    decreaseFont,
+    toggleReading,
+    stopReading,
+    navigateToPortada,
+    navigateToSection,
+    navigateToSearch,
+  ]);
+
+  const toggleVoiceListening = useCallback(() => {
+    if (isVoiceListening) {
+      stopVoiceListening();
+    } else {
+      startVoiceListening();
+    }
+  }, [isVoiceListening, startVoiceListening, stopVoiceListening]);
+
   return (
     <AppContext.Provider
       value={{
@@ -267,6 +369,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         readingWordIndex,
         readingElapsedSec,
         readingTotalSec,
+        isVoiceListening,
+        voiceFeedback,
         savedIds,
         navigateToPortada,
         navigateToSection,
@@ -283,6 +387,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         decreaseFont,
         toggleReading,
         stopReading,
+        toggleVoiceListening,
+        startVoiceListening,
+        stopVoiceListening,
         toggleSaved,
       }}
     >
