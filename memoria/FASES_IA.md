@@ -6,7 +6,7 @@ Este documento define las **3 fases finales de IA y accesibilidad inteligente** 
 
 ## 1. Fases de Implementación (Sobre la Web Actual)
 
-### Fase 6 — Comandos por Voz Nativos (`Web Speech API` · Costo API: S/ 0)
+### Fase 6 — Comandos por Voz Nativos (`Web Speech API` · Costo API: S/ 0) ✅ Implementada
 - **Objetivo:** Resolver al 100% la barrera motora permitiendo controlar el portal web con la voz, usando el reconocimiento de voz nativo del navegador (`SpeechRecognition` / `webkitSpeechRecognition` en `es-PE`), sin APIs externas de pago.
 - **Dónde se integra:** [src/components/Header.tsx](file:///C:/Users/Paul%20Bendezu/Desktop/Diario%20Correo/src/components/Header.tsx) y [src/context/AppContext.tsx](file:///C:/Users/Paul%20Bendezu/Desktop/Diario%20Correo/src/context/AppContext.tsx).
 - **Funcionalidades:**
@@ -17,7 +17,7 @@ Este documento define las **3 fases finales de IA y accesibilidad inteligente** 
     - Lectura y secciones: *"Escuchar noticia"*, *"Pausar"*, *"Ir a Política"*, *"Ir a Podcasts"*, *"Volver a inicio"*.
   - Manejo de compatibilidad si el navegador no soporta reconocimiento de voz.
 
-### Fase 7 — "Resumir noticia en lectura fácil" con IA (`Gemini API` + Caché local · Costo mínimo / capa gratuita)
+### Fase 7 — "Resumir noticia en lectura fácil" con IA (`Gemini API` + Caché local · Costo mínimo / capa gratuita) ✅ Implementada
 - **Objetivo:** Reducir la sobrecarga cognitiva transformando noticias extensas en **3 viñetas cortas con lenguaje simple** y generando automáticamente una **descripción accesible (`alt`) de la fotografía** para lectores de pantalla.
 - **Dónde se integra:** [src/pages/PortadaPage.tsx](file:///C:/Users/Paul%20Bendezu/Desktop/Diario%20Correo/src/pages/PortadaPage.tsx) y [src/pages/ArticuloPage.tsx](file:///C:/Users/Paul%20Bendezu/Desktop/Diario%20Correo/src/pages/ArticuloPage.tsx).
 - **Funcionalidades:**
@@ -25,7 +25,7 @@ Este documento define las **3 fases finales de IA y accesibilidad inteligente** 
   - Conexión lista para `Gemini API` (`VITE_GEMINI_API_KEY`) con **caché en `localStorage`** por `article.id` (evita volver a consumir saldo cuando otros usuarios o recargas consultan la misma noticia) y respaldo local automático para pruebas sin clave.
   - Panel limpio con 3 viñetas claras + bloque de descripción de imagen para lectores de pantalla (`aria-live="polite"`).
 
-### Fase 8 — Perfiles Adaptativos en 1 Clic (`Lógica Frontend` · Costo: S/ 0)
+### Fase 8 — Perfiles Adaptativos en 1 Clic (`Lógica Frontend` · Costo: S/ 0) ✅ Implementada
 - **Objetivo:** Evitar configuraciones manuales lentas o cámaras invasivas mediante un selector rápido de **3 perfiles adaptativos** en la barra superior:
   1. **Baja Visión:** activa Alto Contraste + tamaño de texto al `150%` (`1.5x`).
   2. **Lectura Fácil:** activa el resumen IA en 3 viñetas + vista limpia de lectura.

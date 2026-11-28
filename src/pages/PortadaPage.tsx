@@ -22,6 +22,7 @@ export const PortadaPage: React.FC = () => {
     readingTargetId,
     readingElapsedSec,
     readingTotalSec,
+    activeProfile,
     setActiveRegion,
     setActiveVideo,
     setIsRegionModalOpen,
@@ -106,7 +107,13 @@ export const PortadaPage: React.FC = () => {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_424px] gap-[24px] items-start">
+        <div
+          className={`grid grid-cols-1 gap-[24px] items-start ${
+            activeProfile === 'lectura-facil'
+              ? 'max-w-[900px]'
+              : 'lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_424px]'
+          }`}
+        >
           {/* Main Hero Article */}
           <article
             className={`rounded-[12px] overflow-hidden flex flex-col border transition-colors ${highContrast
@@ -226,7 +233,8 @@ export const PortadaPage: React.FC = () => {
             </div>
           </article>
 
-          {/* Right Sidebar Stack */}
+          {/* Right Sidebar Stack (hidden in clean Lectura Fácil mode) */}
+          {activeProfile !== 'lectura-facil' && (
           <aside className="flex flex-col gap-[20px]">
             {/* Video Card */}
             <article
@@ -327,6 +335,7 @@ export const PortadaPage: React.FC = () => {
               </div>
             </article>
           </aside>
+          )}
         </div>
       </section>
 

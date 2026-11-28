@@ -13,6 +13,7 @@ export const Header: React.FC = () => {
     isReading,
     isVoiceListening,
     voiceFeedback,
+    activeProfile,
     navigateToPortada,
     navigateToSection,
     navigateToSearch,
@@ -24,6 +25,7 @@ export const Header: React.FC = () => {
     decreaseFont,
     toggleReading,
     toggleVoiceListening,
+    applyAdaptiveProfile,
   } = useApp();
 
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -197,6 +199,58 @@ export const Header: React.FC = () => {
           <span>🎙️ {voiceFeedback}</span>
         </div>
       )}
+
+      {/* 1-Click Adaptive Profiles Bar */}
+      <div
+        className={`px-4 md:px-10 lg:px-[80px] py-2 border-b flex flex-wrap items-center gap-2 text-[12px] ${
+          highContrast
+            ? 'bg-[#121212] border-[#374151] text-white'
+            : 'bg-[#f4f5f7] border-[#dce0e6] text-[#111827]'
+        }`}
+      >
+        <span className="font-semibold mr-1">Perfiles adaptativos (1 clic):</span>
+        {(
+          [
+            { id: 'baja-vision', label: '👁️ Baja Visión (14:1 + 150%)' },
+            { id: 'lectura-facil', label: '📖 Lectura Fácil (IA + Limpia)' },
+            { id: 'manos-libres', label: '🎙️ Manos Libres (Voz + Audio)' },
+          ] as const
+        ).map((prof) => {
+          const isActive = activeProfile === prof.id;
+          return (
+            <button
+              key={prof.id}
+              type="button"
+              onClick={() => applyAdaptiveProfile(isActive ? 'normal' : prof.id)}
+              aria-pressed={isActive}
+              className={`min-h-[34px] px-3 py-1 rounded-full border font-semibold cursor-pointer transition-colors ${
+                isActive
+                  ? highContrast
+                    ? 'bg-[#ffd700] border-[#ffd700] text-[#000000]'
+                    : 'bg-[#d32f2f] border-[#d32f2f] text-white'
+                  : highContrast
+                  ? 'bg-[#1e1e1e] border-[#bfc3ca] text-white hover:border-[#ffd700]'
+                  : 'bg-white border-[#dce0e6] text-[#1a365d] hover:border-[#1a365d]'
+              }`}
+            >
+              {prof.label}
+            </button>
+          );
+        })}
+        {activeProfile !== 'normal' && (
+          <button
+            type="button"
+            onClick={() => applyAdaptiveProfile('normal')}
+            className={`min-h-[34px] px-3 py-1 rounded-full border font-semibold cursor-pointer ${
+              highContrast
+                ? 'border-[#ffd700] text-[#ffd700] bg-transparent'
+                : 'border-[#dce0e6] text-[#596273] bg-white hover:text-[#111827]'
+            }`}
+          >
+            Restablecer
+          </button>
+        )}
+      </div>
 
       {/* Brand + Search + Regions */}
       <div

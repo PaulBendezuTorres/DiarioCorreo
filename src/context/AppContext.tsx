@@ -3,6 +3,7 @@ import { ALL_ARTICLES, type ArticleItem, MAIN_HERO_ARTICLE, PODCAST_FEATURED, ty
 import { executeVoiceCommand } from '../utils/voiceCommands';
 
 export type PageRoute = 'portada' | 'seccion' | 'articulo' | 'podcasts' | 'busqueda';
+export type AdaptiveProfile = 'normal' | 'baja-vision' | 'lectura-facil' | 'manos-libres';
 
 interface AppContextType {
   route: PageRoute;
@@ -25,6 +26,7 @@ interface AppContextType {
   isVoiceListening: boolean;
   voiceFeedback: string | null;
   easyReadMode: boolean;
+  activeProfile: AdaptiveProfile;
   savedIds: string[];
   navigateToPortada: () => void;
   navigateToSection: (section: SectionName) => void;
@@ -45,6 +47,7 @@ interface AppContextType {
   startVoiceListening: () => void;
   stopVoiceListening: () => void;
   setEasyReadMode: (val: boolean) => void;
+  applyAdaptiveProfile: (profile: AdaptiveProfile) => void;
   toggleSaved: (id: string) => void;
 }
 
@@ -71,6 +74,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isVoiceListening, setIsVoiceListening] = useState<boolean>(false);
   const [voiceFeedback, setVoiceFeedback] = useState<string | null>(null);
   const [easyReadMode, setEasyReadMode] = useState<boolean>(false);
+  const [activeProfile, setActiveProfile] = useState<AdaptiveProfile>('normal');
   const [savedIds, setSavedIds] = useState<string[]>([]);
 
   const readingTimerRef = useRef<number | null>(null);
@@ -352,6 +356,45 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [isVoiceListening, startVoiceListening, stopVoiceListening]);
 
+  const applyAdaptiveProfile = useCallback(
+    (profile: AdaptiveProfile) => {
+      setActiveProfile(profile);
+      if (profile === 'normal') {
+        setHighContrast(false);
+        setFontScale(1);
+        setEasyReadMode(false);
+        stopReading();
+        stopVoiceListening();
+        return;
+      }
+      if (profile === 'baja-vision') {
+        setHighContrast(true);
+        setFontScale(1.5);
+        setEasyReadMode(false);
+        stopVoiceListening();
+        return;
+      }
+      if (profile === 'lectura-facil') {
+        setHighContrast(false);
+        setFontScale(1.15);
+        setEasyReadMode(true);
+        stopVoiceListening();
+        return;
+      }
+      if (profile === 'manos-libres') {
+        setHighContrast(false);
+        setFontScale(1);
+        setEasyReadMode(false);
+        startVoiceListening();
+        toggleReading(
+          'hero-headline',
+          `${MAIN_HERO_ARTICLE.title} ${MAIN_HERO_ARTICLE.summary}`
+        );
+      }
+    },
+    [startVoiceListening, stopReading, stopVoiceListening, toggleReading]
+  );
+
   return (
     <AppContext.Provider
       value={{
@@ -375,6 +418,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         isVoiceListening,
         voiceFeedback,
         easyReadMode,
+        activeProfile,
         savedIds,
         navigateToPortada,
         navigateToSection,
@@ -395,6 +439,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         startVoiceListening,
         stopVoiceListening,
         setEasyReadMode,
+        applyAdaptiveProfile,
         toggleSaved,
       }}
     >
