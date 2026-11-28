@@ -44,7 +44,7 @@ return (
     {/* Regional edition banner when a region is selected */}
     {isRegional && (
       <div className="flex flex-col gap-3">
-        <div className={`text-[13px] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
+        <div className={`text-[0.8125rem] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
           Inicio &gt; Ediciones &gt; <span className="font-semibold">{activeRegion}</span>
         </div>
         <div
@@ -53,13 +53,13 @@ return (
               : 'bg-[#edf2f8] border-[#dce0e6] text-[#111827]'
             }`}
         >
-          <p className="font-lora font-bold text-[17px] md:text-[18px]">
+          <p className="font-lora font-bold text-[1.0625rem] md:text-[1.125rem]">
             Noticias de {activeRegion} — Actualidad y Cobertura Local
           </p>
           <button
             type="button"
             onClick={() => setActiveRegion('Nacional')}
-            className={`h-[40px] px-4 rounded-[6px] border text-[13px] font-semibold flex items-center gap-2 cursor-pointer transition-colors ${highContrast
+            className={`h-[40px] px-4 rounded-[6px] border text-[0.8125rem] font-semibold flex items-center gap-2 cursor-pointer transition-colors ${highContrast
                 ? 'bg-[#121212] border-[#bfc3ca] text-[#ffd700] hover:bg-[#2d2d2d]'
                 : 'bg-white border-[#dce0e6] text-[#1a365d] hover:bg-[#f4f5f7]'
               }`}
@@ -76,26 +76,26 @@ return (
     )}
 
     {/* Main section: La noticia del día */}
-    <section className="flex flex-col gap-[20px]">
+    <section id="noticia-del-dia" tabIndex={-1} className="flex flex-col gap-[20px] outline-none">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-[10px]">
           <span
             className={`w-[4px] h-[24px] shrink-0 ${highContrast ? 'bg-[#ffd700]' : 'bg-[#d32f2f]'
               }`}
           />
-          <h1 className="text-[22px] font-normal">
+          <h1 className="text-[1.375rem] font-normal">
             {isRegional ? `${activeRegion}, al día` : 'La noticia del día'}
           </h1>
         </div>
         <span
-          className={`text-[12px] font-semibold tracking-wider uppercase ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'
+          className={`text-[0.75rem] font-semibold tracking-wider uppercase ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'
             }`}
         >
           {isRegional ? `EDICIÓN ${activeRegion.toUpperCase()}` : 'EDICIÓN NACIONAL'}
         </span>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_424px] gap-[24px] items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_424px] gap-[24px] items-start">
         {/* Main Hero Article */}
         <article
           className={`rounded-[12px] overflow-hidden flex flex-col border transition-colors ${highContrast
@@ -106,7 +106,7 @@ return (
           <button
             type="button"
             onClick={() => navigateToArticle(heroArticle)}
-            className="w-full h-[280px] sm:h-[380px] lg:h-[468px] relative overflow-hidden cursor-pointer border-0 p-0 block"
+            className="w-full h-[220px] sm:h-[320px] md:h-[400px] lg:h-[468px] relative overflow-hidden cursor-pointer border-0 p-0 block"
             aria-label={`Leer artículo: ${heroArticle.title}`}
           >
             <img
@@ -117,7 +117,7 @@ return (
           </button>
 
           <div className="p-[22px] md:p-[28px] flex flex-col gap-[16px]">
-            <div className="flex items-center justify-between text-[12px]">
+            <div className="flex items-center justify-between text-[0.75rem]">
               <span
                 className={`font-extrabold uppercase ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'
                   }`}
@@ -135,7 +135,7 @@ return (
               className="text-left bg-transparent border-0 p-0 cursor-pointer"
             >
               <h2
-                className={`font-lora font-bold text-[28px] md:text-[36px] leading-[1.15] hover:underline ${highContrast ? 'text-white' : 'text-[#111827]'
+                className={`font-lora font-bold text-[1.75rem] md:text-[2.25rem] leading-[1.15] hover:underline ${highContrast ? 'text-white' : 'text-[#111827]'
                   }`}
               >
                 <WordHighlightText text={heroArticle.title} targetId="hero-headline" />
@@ -143,13 +143,13 @@ return (
             </button>
 
             <p
-              className={`text-[16px] md:text-[17px] leading-[1.55] ${highContrast ? 'text-[#e5e7eb]' : 'text-[#596273]'
+              className={`text-[1rem] md:text-[1.0625rem] leading-[1.55] ${highContrast ? 'text-[#e5e7eb]' : 'text-[#596273]'
                 }`}
             >
               {heroArticle.summary}
             </p>
 
-            <p className={`text-[12px] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
+            <p className={`text-[0.75rem] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
               {heroArticle.author} • {heroArticle.timeAgo} • {heroArticle.readTime}
             </p>
 
@@ -162,7 +162,7 @@ return (
                 onClick={() =>
                   toggleReading('hero-headline', `${heroArticle.title}. ${heroArticle.summary}`)
                 }
-                className={`h-[44px] px-[14px] rounded-[6px] border flex items-center gap-[8px] text-[14px] font-semibold cursor-pointer transition-colors ${highContrast
+                className={`h-[44px] px-[14px] rounded-[6px] border flex items-center gap-[8px] text-[0.875rem] font-semibold cursor-pointer transition-colors ${highContrast
                     ? 'bg-[#ffd700] border-[#ffd700] text-[#1e1e1e] hover:bg-[#facc15]'
                     : 'bg-[#edf2f8] border-[#edf2f8] text-[#1a365d] hover:bg-[#dce6f2]'
                   }`}
@@ -187,12 +187,12 @@ return (
                       />
                     ))}
                   </div>
-                  <span className={`text-[12px] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
+                  <span className={`text-[0.75rem] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
                     Leyendo...
                   </span>
                 </div>
               ) : (
-                <span className={`text-[12px] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
+                <span className={`text-[0.75rem] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
                   4 min
                 </span>
               )}
@@ -220,19 +220,19 @@ return (
               <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[56px] h-[56px] rounded-full bg-white flex items-center justify-center shadow-lg">
                 <img src="/assets/79f89.svg" alt="Reproducir video" className="w-[24px] h-[24px]" />
               </div>
-              <span className="absolute bottom-[12px] right-[12px] bg-[#111827]/75 text-white text-[11px] px-[8px] py-[4px] rounded-[4px]">
+              <span className="absolute bottom-[12px] right-[12px] bg-[#111827]/75 text-white text-[0.6875rem] px-[8px] py-[4px] rounded-[4px]">
                 {VIDEO_FEATURE.videoDuration}
               </span>
             </div>
             <div className="p-[20px] flex flex-col gap-[10px]">
               <span
-                className={`text-[11px] font-extrabold uppercase ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'
+                className={`text-[0.6875rem] font-extrabold uppercase ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'
                   }`}
               >
                 VIDEO
               </span>
               <h3
-                className={`font-lora font-bold text-[22px] md:text-[23px] leading-[1.2] group-hover:underline ${highContrast ? 'text-white' : 'text-[#111827]'
+                className={`font-lora font-bold text-[1.375rem] md:text-[1.4375rem] leading-[1.2] group-hover:underline ${highContrast ? 'text-white' : 'text-[#111827]'
                   }`}
               >
                 {isRegional && activeRegion === 'La Libertad'
@@ -254,8 +254,16 @@ return (
 
           {/* Compact Regional Card */}
           <article
+            tabIndex={0}
+            role="button"
             onClick={() => navigateToArticle(SIDEBAR_REGIONAL)}
-            className={`rounded-[12px] p-[18px] flex gap-[16px] items-start border cursor-pointer group transition-colors ${highContrast
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                navigateToArticle(SIDEBAR_REGIONAL);
+              }
+            }}
+            className={`rounded-[12px] p-4 sm:p-[18px] flex gap-3.5 sm:gap-[16px] items-start border cursor-pointer group transition-colors ${highContrast
                 ? 'bg-[#1e1e1e] border-[#bfc3ca]'
                 : 'bg-white border-transparent shadow-sm hover:shadow-md'
               }`}
@@ -269,13 +277,13 @@ return (
             </div>
             <div className="flex flex-col gap-[10px]">
               <span
-                className={`text-[11px] font-extrabold uppercase ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'
+                className={`text-[0.6875rem] font-extrabold uppercase ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'
                   }`}
               >
                 {isRegional ? activeRegion.toUpperCase() : SIDEBAR_REGIONAL.category}
               </span>
               <h3
-                className={`font-lora font-bold text-[19px] md:text-[20px] leading-[1.25] group-hover:underline ${highContrast ? 'text-white' : 'text-[#111827]'
+                className={`font-lora font-bold text-[1.1875rem] md:text-[1.25rem] leading-[1.25] group-hover:underline ${highContrast ? 'text-white' : 'text-[#111827]'
                   }`}
               >
                 {isRegional
@@ -299,7 +307,7 @@ return (
             className={`w-[4px] h-[24px] shrink-0 ${highContrast ? 'bg-[#ffd700]' : 'bg-[#d32f2f]'
               }`}
           />
-          <h2 className="text-[22px] font-normal">
+          <h2 className="text-[1.375rem] font-normal">
             {isRegional ? `Más de ${activeRegion}` : 'Cobertura nacional, ciudad por ciudad'}
           </h2>
         </div>
@@ -307,7 +315,7 @@ return (
         <button
           type="button"
           onClick={() => setIsRegionModalOpen(true)}
-          className={`h-[44px] px-[14px] rounded-[6px] flex items-center gap-[8px] text-[14px] font-semibold cursor-pointer transition-colors border ${highContrast
+          className={`h-[44px] px-[14px] rounded-[6px] flex items-center gap-[8px] text-[0.875rem] font-semibold cursor-pointer transition-colors border ${highContrast
               ? 'bg-[#1e1e1e] border-[#bfc3ca] text-[#ffd700] hover:bg-[#2d2d2d]'
               : 'bg-[#f4f5f7] border-[#f4f5f7] text-[#1a365d] hover:bg-[#e5e7eb]'
             }`}
@@ -321,11 +329,19 @@ return (
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-[24px]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px] lg:gap-[24px]">
         {regionalCards.map((card) => (
           <article
             key={card.id}
+            tabIndex={0}
+            role="button"
             onClick={() => navigateToArticle(card)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                navigateToArticle(card);
+              }
+            }}
             className={`rounded-[12px] overflow-hidden border cursor-pointer group flex flex-col transition-colors ${highContrast
                 ? 'bg-[#1e1e1e] border-[#bfc3ca]'
                 : 'bg-white border-transparent shadow-sm hover:shadow-md'
@@ -340,24 +356,24 @@ return (
             </div>
             <div className="p-[22px] flex flex-col gap-[12px] flex-1">
               <span
-                className={`text-[11px] font-extrabold uppercase ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'
+                className={`text-[0.6875rem] font-extrabold uppercase ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'
                   }`}
               >
                 {card.category}
               </span>
               <h3
-                className={`font-lora font-bold text-[22px] md:text-[23px] leading-[1.25] group-hover:underline ${highContrast ? 'text-white' : 'text-[#111827]'
+                className={`font-lora font-bold text-[1.375rem] md:text-[1.4375rem] leading-[1.25] group-hover:underline ${highContrast ? 'text-white' : 'text-[#111827]'
                   }`}
               >
                 {card.title}
               </h3>
               <p
-                className={`text-[14px] leading-[1.5] flex-1 ${highContrast ? 'text-[#e5e7eb]' : 'text-[#596273]'
+                className={`text-[0.875rem] leading-[1.5] flex-1 ${highContrast ? 'text-[#e5e7eb]' : 'text-[#596273]'
                   }`}
               >
                 {card.summary}
               </p>
-              <p className={`text-[11px] ${highContrast ? 'text-[#9ca3af]' : 'text-[#596273]'}`}>
+              <p className={`text-[0.6875rem] ${highContrast ? 'text-[#9ca3af]' : 'text-[#596273]'}`}>
                 {card.author}
               </p>
             </div>

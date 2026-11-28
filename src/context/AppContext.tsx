@@ -124,6 +124,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const navigateToPortada = useCallback(() => {
+    setActiveRegionState('Nacional');
+    setSearchQuery('');
+    setIsSearchDropdownOpen(false);
+    setIsRegionModalOpen(false);
     setRoute('portada');
     setActiveSection('Portada');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -176,11 +180,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const increaseFont = useCallback(() => {
-    setFontScale((prev) => Math.min(1.25, Number((prev + 0.1).toFixed(2))));
+    setFontScale((prev) => Math.min(2.0, Number((prev + 0.15).toFixed(2))));
   }, []);
 
   const decreaseFont = useCallback(() => {
-    setFontScale((prev) => Math.max(0.85, Number((prev - 0.1).toFixed(2))));
+    setFontScale((prev) => Math.max(0.85, Number((prev - 0.15).toFixed(2))));
   }, []);
 
   const toggleSaved = useCallback((id: string) => {

@@ -25,7 +25,7 @@ export const SeccionPage: React.FC = () => {
     <div className="px-4 md:px-10 lg:px-[80px] pt-[28px] pb-[56px] flex flex-col gap-[36px]">
       {/* Breadcrumb & Section Header */}
       <div className="flex flex-col gap-3">
-        <div className={`text-[13px] flex items-center gap-2 ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
+        <div className={`text-[0.8125rem] flex items-center gap-2 ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
           <button
             type="button"
             onClick={navigateToPortada}
@@ -37,21 +37,21 @@ export const SeccionPage: React.FC = () => {
           <span className="font-semibold">{activeSection}</span>
         </div>
 
-        <h1 className="font-lora font-bold text-[36px] md:text-[44px] leading-tight">
+        <h1 className="font-lora font-bold text-[2.25rem] md:text-[2.75rem] leading-tight">
           {activeSection}
         </h1>
 
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className={`text-[15px] ${highContrast ? 'text-[#e5e7eb]' : 'text-[#596273]'}`}>
+          <p className={`text-[0.9375rem] ${highContrast ? 'text-[#e5e7eb]' : 'text-[#596273]'}`}>
             Agenda legislativa, debate público y claves de la conversación nacional.
           </p>
-          <span className={`text-[12px] font-semibold uppercase ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
+          <span className={`text-[0.75rem] font-semibold uppercase ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
             EDICIÓN NACIONAL
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 pt-2">
-          <span className={`text-[13px] mr-1 ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
+          <span className={`text-[0.8125rem] mr-1 ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
             Explora
           </span>
           {topics.map((topic) => (
@@ -59,7 +59,7 @@ export const SeccionPage: React.FC = () => {
               key={topic}
               type="button"
               onClick={() => navigateToSearch(topic)}
-              className={`h-[36px] px-4 rounded-[6px] border text-[13px] font-medium cursor-pointer transition-colors ${highContrast
+              className={`h-[36px] px-4 rounded-[6px] border text-[0.8125rem] font-medium cursor-pointer transition-colors ${highContrast
                   ? 'bg-[#1e1e1e] border-[#bfc3ca] text-white hover:border-[#ffd700]'
                   : 'bg-white border-[#dce0e6] text-[#111827] hover:border-[#1a365d]'
                 }`}
@@ -80,7 +80,7 @@ export const SeccionPage: React.FC = () => {
         <button
           type="button"
           onClick={() => navigateToArticle(MAIN_HERO_ARTICLE)}
-          className="h-[280px] lg:h-[380px] w-full overflow-hidden cursor-pointer border-0 p-0 block"
+          className="h-[220px] sm:h-[300px] lg:h-full lg:min-h-[360px] w-full overflow-hidden cursor-pointer border-0 p-0 block"
         >
           <img
             src={MAIN_HERO_ARTICLE.image}
@@ -91,7 +91,7 @@ export const SeccionPage: React.FC = () => {
 
         <div className="p-[28px] flex flex-col justify-between gap-4">
           <div className="flex flex-col gap-4">
-            <div className="flex items-center justify-between text-[12px]">
+            <div className="flex items-center justify-between text-[0.75rem]">
               <span className={`font-extrabold uppercase ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'}`}>
                 {activeSection.toUpperCase()}
               </span>
@@ -103,16 +103,16 @@ export const SeccionPage: React.FC = () => {
               onClick={() => navigateToArticle(MAIN_HERO_ARTICLE)}
               className="text-left bg-transparent border-0 p-0 cursor-pointer"
             >
-              <h2 className="font-lora font-bold text-[26px] md:text-[32px] leading-[1.18] hover:underline">
+              <h2 className="font-lora font-bold text-[1.625rem] md:text-[2rem] leading-[1.18] hover:underline">
                 {MAIN_HERO_ARTICLE.title}
               </h2>
             </button>
 
-            <p className={`text-[15px] leading-[1.55] ${highContrast ? 'text-[#e5e7eb]' : 'text-[#596273]'}`}>
+            <p className={`text-[0.9375rem] leading-[1.55] ${highContrast ? 'text-[#e5e7eb]' : 'text-[#596273]'}`}>
               {MAIN_HERO_ARTICLE.summary}
             </p>
 
-            <p className={`text-[12px] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
+            <p className={`text-[0.75rem] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
               {MAIN_HERO_ARTICLE.author} • {MAIN_HERO_ARTICLE.timeAgo} • {MAIN_HERO_ARTICLE.readTime}
             </p>
           </div>
@@ -129,7 +129,7 @@ export const SeccionPage: React.FC = () => {
                   `${MAIN_HERO_ARTICLE.title}. ${MAIN_HERO_ARTICLE.summary}`
                 )
               }
-              className={`h-[44px] px-[14px] rounded-[6px] flex items-center gap-2 text-[14px] font-semibold cursor-pointer ${highContrast
+              className={`h-[44px] px-[14px] rounded-[6px] flex items-center gap-2 text-[0.875rem] font-semibold cursor-pointer ${highContrast
                   ? 'bg-[#ffd700] text-[#1e1e1e]'
                   : 'bg-[#edf2f8] text-[#1a365d] hover:bg-[#dce6f2]'
                 }`}
@@ -141,7 +141,7 @@ export const SeccionPage: React.FC = () => {
               />
               <span>Escuchar este artículo</span>
             </button>
-            <span className={`text-[12px] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>4 min</span>
+            <span className={`text-[0.75rem] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>4 min</span>
           </div>
         </div>
       </article>
@@ -150,7 +150,7 @@ export const SeccionPage: React.FC = () => {
       <section className="flex flex-col gap-5">
         <div className="flex items-center gap-[10px]">
           <span className={`w-[4px] h-[24px] ${highContrast ? 'bg-[#ffd700]' : 'bg-[#d32f2f]'}`} />
-          <h2 className="text-[22px] font-normal">Para entender la agenda</h2>
+          <h2 className="text-[1.375rem] font-normal">Para entender la agenda</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-[24px]">
@@ -161,23 +161,23 @@ export const SeccionPage: React.FC = () => {
                 }`}
             >
               <div className="flex flex-col gap-3">
-                <span className={`text-[11px] font-extrabold uppercase ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'}`}>
+                <span className={`text-[0.6875rem] font-extrabold uppercase ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'}`}>
                   {note.category}
                 </span>
-                <h3 className="font-lora font-bold text-[22px] leading-[1.25]">{note.title}</h3>
-                <p className={`text-[14px] leading-[1.55] ${highContrast ? 'text-[#e5e7eb]' : 'text-[#596273]'}`}>
+                <h3 className="font-lora font-bold text-[1.375rem] leading-[1.25]">{note.title}</h3>
+                <p className={`text-[0.875rem] leading-[1.55] ${highContrast ? 'text-[#e5e7eb]' : 'text-[#596273]'}`}>
                   {note.summary}
                 </p>
               </div>
 
               <div className="flex flex-col gap-3">
-                <p className={`text-[12px] ${highContrast ? 'text-[#9ca3af]' : 'text-[#596273]'}`}>
+                <p className={`text-[0.75rem] ${highContrast ? 'text-[#9ca3af]' : 'text-[#596273]'}`}>
                   {note.author} · {note.readTime}
                 </p>
                 <button
                   type="button"
                   onClick={() => navigateToArticle(note)}
-                  className={`self-start h-[40px] px-4 rounded-[6px] border text-[13px] font-semibold flex items-center gap-2 cursor-pointer transition-colors ${highContrast
+                  className={`self-start h-[40px] px-4 rounded-[6px] border text-[0.8125rem] font-semibold flex items-center gap-2 cursor-pointer transition-colors ${highContrast
                       ? 'bg-[#121212] border-[#bfc3ca] text-white hover:border-[#ffd700]'
                       : 'bg-white border-[#dce0e6] text-[#111827] hover:bg-[#f4f5f7]'
                     }`}
@@ -196,7 +196,7 @@ export const SeccionPage: React.FC = () => {
         <div className="flex flex-col gap-5">
           <div className="flex items-center gap-[10px]">
             <span className={`w-[4px] h-[24px] ${highContrast ? 'bg-[#ffd700]' : 'bg-[#d32f2f]'}`} />
-            <h2 className="text-[22px] font-normal">La actualidad en video</h2>
+            <h2 className="text-[1.375rem] font-normal">La actualidad en video</h2>
           </div>
 
           <article
@@ -210,15 +210,15 @@ export const SeccionPage: React.FC = () => {
               <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[56px] h-[56px] rounded-full bg-white flex items-center justify-center shadow-lg">
                 <img src="/assets/79f89.svg" alt="Reproducir" className="w-[24px] h-[24px]" />
               </div>
-              <span className="absolute bottom-[12px] right-[12px] bg-[#111827]/75 text-white text-[11px] px-[8px] py-[4px] rounded-[4px]">
+              <span className="absolute bottom-[12px] right-[12px] bg-[#111827]/75 text-white text-[0.6875rem] px-[8px] py-[4px] rounded-[4px]">
                 {VIDEO_FEATURE.videoDuration}
               </span>
             </div>
             <div className="p-[24px] flex flex-col gap-2">
-              <span className={`text-[11px] font-extrabold uppercase ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'}`}>
+              <span className={`text-[0.6875rem] font-extrabold uppercase ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'}`}>
                 VIDEO
               </span>
-              <h3 className="font-lora font-bold text-[24px] leading-[1.2] group-hover:underline">
+              <h3 className="font-lora font-bold text-[1.5rem] leading-[1.2] group-hover:underline">
                 {VIDEO_FEATURE.title}
               </h3>
             </div>
@@ -228,7 +228,7 @@ export const SeccionPage: React.FC = () => {
         <div className="flex flex-col gap-5">
           <div className="flex items-center gap-[10px]">
             <span className={`w-[4px] h-[24px] ${highContrast ? 'bg-[#ffd700]' : 'bg-[#d32f2f]'}`} />
-            <h2 className="text-[22px] font-normal">Las voces de la actualidad</h2>
+            <h2 className="text-[1.375rem] font-normal">Las voces de la actualidad</h2>
           </div>
 
           <div className="flex flex-col gap-5">
@@ -239,16 +239,16 @@ export const SeccionPage: React.FC = () => {
               className={`rounded-[12px] p-[22px] border cursor-pointer group ${highContrast ? 'bg-[#1e1e1e] border-[#bfc3ca]' : 'bg-white border-transparent shadow-sm'
                 }`}
             >
-              <span className={`text-[11px] font-extrabold uppercase ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'}`}>
+              <span className={`text-[0.6875rem] font-extrabold uppercase ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'}`}>
                 DEBATE PÚBLICO
               </span>
-              <h3 className="font-lora font-bold text-[20px] leading-[1.25] mt-2 group-hover:underline">
+              <h3 className="font-lora font-bold text-[1.25rem] leading-[1.25] mt-2 group-hover:underline">
                 Información y opinión: dos lecturas distintas de la coyuntura
               </h3>
-              <p className={`text-[14px] leading-[1.5] mt-2 ${highContrast ? 'text-[#e5e7eb]' : 'text-[#596273]'}`}>
+              <p className={`text-[0.875rem] leading-[1.5] mt-2 ${highContrast ? 'text-[#e5e7eb]' : 'text-[#596273]'}`}>
                 Preguntas para reconocer lo que está bajo evaluación y distinguirlo de las interpretaciones del debate.
               </p>
-              <p className={`text-[12px] mt-3 ${highContrast ? 'text-[#9ca3af]' : 'text-[#596273]'}`}>
+              <p className={`text-[0.75rem] mt-3 ${highContrast ? 'text-[#9ca3af]' : 'text-[#596273]'}`}>
                 Redacción Correo · 3 min de lectura
               </p>
             </article>
@@ -262,10 +262,10 @@ export const SeccionPage: React.FC = () => {
           }`}
       >
         <div>
-          <h3 className="font-lora font-bold text-[22px]">
+          <h3 className="font-lora font-bold text-[1.375rem]">
             La conversación nacional también se lee desde lo local
           </h3>
-          <p className={`text-[14px] mt-1 ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
+          <p className={`text-[0.875rem] mt-1 ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
             Encuentra la agenda local y las prioridades de tu comunidad en las ediciones locales de Correo.
           </p>
         </div>
@@ -273,7 +273,7 @@ export const SeccionPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setIsRegionModalOpen(true)}
-          className={`h-[44px] px-5 rounded-[6px] flex items-center gap-2 text-[14px] font-semibold cursor-pointer ${highContrast
+          className={`h-[44px] px-5 rounded-[6px] flex items-center gap-2 text-[0.875rem] font-semibold cursor-pointer ${highContrast
               ? 'bg-[#ffd700] text-[#1e1e1e]'
               : 'bg-[#1a365d] text-white hover:bg-[#142a4a]'
             }`}

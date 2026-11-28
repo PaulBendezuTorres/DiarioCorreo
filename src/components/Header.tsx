@@ -60,35 +60,64 @@ export const Header: React.FC = () => {
 
   return (
     <header className="w-full relative z-40">
-      <a href="#main-content" className="skip-link">
+      <a
+        href="#noticia-del-dia"
+        onClick={(e) => {
+          e.preventDefault();
+          const target =
+            document.getElementById('noticia-del-dia') ||
+            document.getElementById('main-content');
+          if (target) {
+            target.focus({ preventScroll: false });
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }}
+        className="skip-link"
+      >
         Saltar al contenido principal
       </a>
 
-      {/* Top utility bar */}
-      <div className="bg-[#1e1e1e] min-h-[52px] px-4 md:px-10 lg:px-[80px] py-1 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[13px] text-white font-normal whitespace-nowrap">
+      {/* Top utility bar - fixed/sticky at top */}
+      <div
+        className={`sticky top-0 z-50 min-h-[52px] px-4 md:px-10 lg:px-[80px] py-2 flex flex-wrap items-center justify-between gap-2 md:gap-3 border-b ${
+          highContrast ? 'bg-[#000000] border-[#ffd700]' : 'bg-[#1e1e1e] border-transparent'
+        }`}
+      >
+        <p className="text-[12px] sm:text-[13px] text-white font-normal">
           Lima • Martes, 6 de octubre de 2026
         </p>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={decreaseFont}
+            disabled={fontScale <= 0.85}
             aria-label="Disminuir tamaño de texto"
             title={`Tamaño actual: ${Math.round(fontScale * 100)}%`}
-            className="bg-[#1e1e1e] hover:bg-[#2d2d2d] border border-[#1e1e1e] hover:border-[#4b5563] text-white text-[14px] font-semibold h-[44px] min-w-[44px] px-[14px] rounded-[6px] cursor-pointer transition-colors"
+            className="bg-[#1e1e1e] hover:bg-[#2d2d2d] disabled:opacity-40 border border-[#1e1e1e] hover:border-[#4b5563] text-white text-[14px] font-semibold h-[40px] sm:h-[44px] min-w-[44px] px-[12px] sm:px-[14px] rounded-[6px] cursor-pointer transition-colors"
           >
             A-
           </button>
           <button
             type="button"
             onClick={increaseFont}
+            disabled={fontScale >= 2.0}
             aria-label="Aumentar tamaño de texto"
             title={`Tamaño actual: ${Math.round(fontScale * 100)}%`}
-            className="bg-[#1e1e1e] hover:bg-[#2d2d2d] border border-[#1e1e1e] hover:border-[#4b5563] text-white text-[14px] font-semibold h-[44px] min-w-[44px] px-[14px] rounded-[6px] cursor-pointer transition-colors"
+            className="bg-[#1e1e1e] hover:bg-[#2d2d2d] disabled:opacity-40 border border-[#1e1e1e] hover:border-[#4b5563] text-white text-[14px] font-semibold h-[40px] sm:h-[44px] min-w-[44px] px-[12px] sm:px-[14px] rounded-[6px] cursor-pointer transition-colors"
           >
             A+
           </button>
+          <span
+            className={`text-[12px] font-medium px-2 py-1 rounded ${
+              fontScale > 1
+                ? 'bg-[#ffd700] text-[#111827] font-semibold'
+                : 'text-[#d1d5db]'
+            }`}
+            aria-live="polite"
+          >
+            Texto ampliado{fontScale !== 1 ? `: ${Math.round(fontScale * 100)}%` : ''}
+          </span>
           <button
             type="button"
             onClick={toggleHighContrast}
@@ -146,17 +175,17 @@ export const Header: React.FC = () => {
         <button
           type="button"
           onClick={navigateToPortada}
-          className="flex flex-col items-start text-left cursor-pointer shrink-0 bg-transparent border-0 p-0"
+          className="flex flex-col items-start text-left cursor-pointer shrink-0 bg-transparent border-0 p-0 order-1"
           aria-label="Ir a la portada de Diario Correo"
         >
           <span
-            className={`font-black italic leading-none text-[42px] md:text-[54px] tracking-tight ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'
+            className={`font-black italic leading-none text-[36px] sm:text-[44px] lg:text-[54px] tracking-tight ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'
               }`}
           >
             CORREO
           </span>
           <span
-            className={`font-bold text-[10px] tracking-[0.04em] mt-[3px] ${highContrast ? 'text-white' : 'text-[#111827]'
+            className={`font-bold text-[9px] sm:text-[10px] tracking-[0.04em] mt-[3px] ${highContrast ? 'text-white' : 'text-[#111827]'
               }`}
           >
             EL DIARIO DE LA GENTE
@@ -164,7 +193,7 @@ export const Header: React.FC = () => {
         </button>
 
         {/* Search box with dropdown */}
-        <div ref={searchWrapperRef} className="relative flex-1 max-w-[550px] min-w-[240px]">
+        <div ref={searchWrapperRef} className="relative w-full md:w-auto md:flex-1 md:max-w-[550px] order-3 md:order-2">
           <form
             onSubmit={handleSearchSubmit}
             className={`flex items-center gap-[12px] h-[50px] px-[16px] rounded-[6px] border transition-colors ${highContrast
@@ -257,7 +286,7 @@ export const Header: React.FC = () => {
         <button
           type="button"
           onClick={() => setIsRegionModalOpen(true)}
-          className={`h-[44px] min-w-[44px] px-[14px] rounded-[6px] border flex items-center gap-[8px] text-[14px] font-semibold cursor-pointer transition-colors shrink-0 ${highContrast
+          className={`h-[44px] min-w-[44px] px-[12px] sm:px-[14px] rounded-[6px] border flex items-center gap-[8px] text-[13px] sm:text-[14px] font-semibold cursor-pointer transition-colors shrink-0 order-2 md:order-3 ${highContrast
               ? 'bg-[#ffd700] border-[#ffd700] text-[#1e1e1e]'
               : 'bg-[#1a365d] hover:bg-[#142a4a] border-[#1a365d] text-white'
             }`}
@@ -274,7 +303,7 @@ export const Header: React.FC = () => {
       {/* Sections Nav */}
       <nav
         aria-label="Secciones principales"
-        className={`h-[56px] px-4 md:px-10 lg:px-[80px] border-t border-b flex items-center gap-[28px] overflow-x-auto ${highContrast
+        className={`min-h-[52px] px-4 md:px-10 lg:px-[80px] border-t border-b flex items-center gap-5 sm:gap-[28px] overflow-x-auto no-scrollbar ${highContrast
             ? 'bg-[#1e1e1e] border-[#bfc3ca]'
             : 'bg-white border-[#dce0e6]'
           }`}

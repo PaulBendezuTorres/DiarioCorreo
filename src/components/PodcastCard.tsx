@@ -39,20 +39,20 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({
             className="w-[20px] h-[20px]"
           />
           <span
-            className={`text-[11px] font-bold tracking-wider uppercase ${
+            className={`text-[0.6875rem] font-bold tracking-wider uppercase ${
               highContrast ? 'text-[#ffd700]' : 'text-white'
             }`}
           >
             {episode.category}
           </span>
         </div>
-        <span className="text-[12px] text-white/85">{episode.duration}</span>
+        <span className="text-[0.75rem] text-white/85">{episode.duration}</span>
       </div>
 
       <button
         type="button"
         onClick={() => navigateToPodcasts(episode)}
-        className="text-left font-lora font-bold text-[22px] md:text-[23px] leading-[1.25] text-white hover:underline cursor-pointer bg-transparent border-0 p-0"
+        className="text-left font-lora font-bold text-[1.375rem] md:text-[1.4375rem] leading-[1.25] text-white hover:underline cursor-pointer bg-transparent border-0 p-0"
       >
         {titleOverride || episode.title}
       </button>
@@ -62,7 +62,7 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({
           type="button"
           onClick={() => setShowTranscript((prev) => !prev)}
           aria-expanded={showTranscript}
-          className={`h-[44px] px-[14px] rounded-[6px] border flex items-center gap-[8px] text-[14px] font-semibold cursor-pointer transition-colors ${
+          className={`h-[44px] px-[14px] rounded-[6px] border flex items-center gap-[8px] text-[0.875rem] font-semibold cursor-pointer transition-colors ${
             highContrast
               ? 'bg-[#121212] border-[#bfc3ca] text-white hover:border-[#ffd700]'
               : 'bg-[#1a365d] hover:bg-[#234575] border-white/35 text-white'
@@ -98,15 +98,15 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({
         >
           <div className="flex items-start justify-between gap-2">
             <div>
-              <p className="font-bold text-[15px]">Transcripción del podcast</p>
-              <p className={`text-[12px] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
+              <p className="font-bold text-[0.9375rem]">Transcripción del podcast</p>
+              <p className={`text-[0.75rem] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
                 {episode.duration}
               </p>
             </div>
             <button
               type="button"
               onClick={() => setShowTranscript(false)}
-              className={`px-3 py-1.5 rounded-[6px] border text-[12px] font-semibold cursor-pointer ${
+              className={`px-3 py-1.5 rounded-[6px] border text-[0.75rem] font-semibold cursor-pointer ${
                 highContrast
                   ? 'border-[#bfc3ca] text-white hover:bg-[#2d2d2d]'
                   : 'border-[#dce0e6] text-[#111827] hover:bg-[#f4f5f7]'
@@ -116,7 +116,7 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({
             </button>
           </div>
 
-          <div className={`text-[13px] leading-[1.6] space-y-2 ${highContrast ? 'text-[#e5e7eb]' : 'text-[#374151]'}`}>
+          <div className={`text-[0.8125rem] leading-[1.6] space-y-2 ${highContrast ? 'text-[#e5e7eb]' : 'text-[#374151]'}`}>
             {episode.transcript.slice(0, 2).map((line, i) => (
               <p key={i}>{line}</p>
             ))}
@@ -126,7 +126,7 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({
             <button
               type="button"
               onClick={() => navigateToPodcasts(episode)}
-              className={`text-[12px] font-semibold underline cursor-pointer bg-transparent border-0 p-0 ${
+              className={`text-[0.75rem] font-semibold underline cursor-pointer bg-transparent border-0 p-0 ${
                 highContrast ? 'text-[#ffd700]' : 'text-[#1a365d]'
               }`}
             >
@@ -135,7 +135,7 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({
             <button
               type="button"
               onClick={handleCopy}
-              className={`h-[36px] px-3 rounded-[6px] border text-[12px] font-semibold flex items-center gap-2 cursor-pointer ${
+              className={`h-[36px] px-3 rounded-[6px] border text-[0.75rem] font-semibold flex items-center gap-2 cursor-pointer ${
                 highContrast
                   ? 'border-[#bfc3ca] text-white hover:bg-[#2d2d2d]'
                   : 'border-[#dce0e6] bg-[#f4f5f7] text-[#111827] hover:bg-[#e5e7eb]'

@@ -56,7 +56,7 @@ export const PodcastsPage: React.FC = () => {
   return (
     <div className="px-4 md:px-10 lg:px-[80px] pt-[28px] pb-[56px] flex flex-col gap-[36px]">
       {/* Breadcrumb */}
-      <div className={`text-[13px] flex items-center gap-2 ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
+      <div className={`text-[0.8125rem] flex items-center gap-2 ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
         <button
           type="button"
           onClick={navigateToPortada}
@@ -77,15 +77,15 @@ export const PodcastsPage: React.FC = () => {
       </div>
 
       {/* Main Episode Hero */}
-      <section className="grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-[40px] items-stretch">
+      <section className="grid grid-cols-1 lg:grid-cols-[320px_1fr] xl:grid-cols-[360px_1fr] gap-6 lg:gap-[40px] items-stretch">
         {/* Left Artwork Card */}
         <div
-          className={`rounded-[12px] p-[32px] flex flex-col justify-between min-h-[460px] border ${
+          className={`rounded-[12px] p-6 lg:p-[32px] flex flex-col justify-between min-h-[340px] lg:min-h-[460px] border ${
             highContrast ? 'bg-[#1e1e1e] border-[#bfc3ca] text-white' : 'bg-[#1a365d] border-[#1a365d] text-white'
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className={`font-black italic text-[28px] leading-none ${highContrast ? 'text-[#ffd700]' : 'text-white'}`}>
+            <span className={`font-black italic text-[1.75rem] leading-none ${highContrast ? 'text-[#ffd700]' : 'text-white'}`}>
               CORREO
             </span>
             <img src="/assets/eb2ab.svg" alt="" className="w-[24px] h-[24px]" />
@@ -93,10 +93,10 @@ export const PodcastsPage: React.FC = () => {
 
           <div className="flex flex-col gap-5 my-8">
             <span className={`w-[48px] h-[4px] rounded ${highContrast ? 'bg-[#ffd700]' : 'bg-[#d32f2f]'}`} />
-            <h2 className="font-lora font-bold text-[40px] leading-[1.08]">
+            <h2 className="font-lora font-bold text-[2.5rem] leading-[1.08]">
               Las Imperdibles de Correo
             </h2>
-            <p className="text-[15px] leading-[1.45] text-white/85">
+            <p className="text-[0.9375rem] leading-[1.45] text-white/85">
               El país, en contexto. Una pausa para entender.
             </p>
           </div>
@@ -113,7 +113,7 @@ export const PodcastsPage: React.FC = () => {
                 />
               ))}
             </div>
-            <div className="flex items-center justify-between text-[11px] font-semibold tracking-wider uppercase text-white/80">
+            <div className="flex items-center justify-between text-[0.6875rem] font-semibold tracking-wider uppercase text-white/80">
               <span>PODCAST CORREO</span>
               <span>{selectedPodcast.duration}</span>
             </div>
@@ -123,7 +123,7 @@ export const PodcastsPage: React.FC = () => {
         {/* Right Episode Info & Player */}
         <div className="flex flex-col justify-between gap-5">
           <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-4 text-[12px]">
+            <div className="flex items-center gap-4 text-[0.75rem]">
               <span className={`font-extrabold uppercase ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'}`}>
                 {selectedPodcast.category}
               </span>
@@ -132,15 +132,15 @@ export const PodcastsPage: React.FC = () => {
               </span>
             </div>
 
-            <h1 className="font-lora font-bold text-[32px] md:text-[40px] leading-[1.15]">
+            <h1 className="font-lora font-bold text-[2rem] md:text-[2.5rem] leading-[1.15]">
               {selectedPodcast.title}
             </h1>
 
-            <p className={`text-[16px] leading-[1.6] ${highContrast ? 'text-[#e5e7eb]' : 'text-[#596273]'}`}>
+            <p className={`text-[1rem] leading-[1.6] ${highContrast ? 'text-[#e5e7eb]' : 'text-[#596273]'}`}>
               {selectedPodcast.description}
             </p>
 
-            <p className={`text-[13px] ${highContrast ? 'text-[#9ca3af]' : 'text-[#596273]'}`}>
+            <p className={`text-[0.8125rem] ${highContrast ? 'text-[#9ca3af]' : 'text-[#596273]'}`}>
               {selectedPodcast.author} • {selectedPodcast.date}
             </p>
           </div>
@@ -151,7 +151,7 @@ export const PodcastsPage: React.FC = () => {
               highContrast ? 'bg-[#1e1e1e] border-[#bfc3ca] text-white' : 'bg-[#1a365d] border-[#1a365d] text-white'
             }`}
           >
-            <div className="flex items-center justify-between text-[13px]">
+            <div className="flex items-center justify-between text-[0.8125rem]">
               <span className="font-semibold">Escucha el episodio</span>
               <span className="text-white/80">
                 {isPlaying ? 'Reproduciendo' : currentSec > 0 ? 'Pausado' : 'Sin iniciar'}
@@ -199,7 +199,7 @@ export const PodcastsPage: React.FC = () => {
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
-              <div className="flex items-center justify-between text-[12px] text-white/80">
+              <div className="flex items-center justify-between text-[0.75rem] text-white/80">
                 <span>{formatTime(currentSec)}</span>
                 <span>{formatTime(selectedPodcast.durationSeconds)}</span>
               </div>
@@ -210,7 +210,7 @@ export const PodcastsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsPlaying((p) => !p)}
-                className={`h-[44px] px-5 rounded-[6px] font-semibold text-[14px] flex items-center gap-2 cursor-pointer transition-colors ${
+                className={`h-[44px] px-5 rounded-[6px] font-semibold text-[0.875rem] flex items-center gap-2 cursor-pointer transition-colors ${
                   highContrast
                     ? 'bg-[#ffd700] text-[#1e1e1e] hover:bg-[#facc15]'
                     : 'bg-[#d32f2f] text-white hover:bg-[#b71c1c]'
@@ -227,7 +227,7 @@ export const PodcastsPage: React.FC = () => {
                       key={s}
                       type="button"
                       onClick={() => setSpeed(s)}
-                      className={`h-[34px] px-2.5 rounded-[6px] text-[12px] font-semibold cursor-pointer border ${
+                      className={`h-[34px] px-2.5 rounded-[6px] text-[0.75rem] font-semibold cursor-pointer border ${
                         speed === s
                           ? highContrast
                             ? 'bg-[#ffd700] border-[#ffd700] text-[#1e1e1e]'
@@ -264,7 +264,7 @@ export const PodcastsPage: React.FC = () => {
           highContrast ? 'bg-[#1e1e1e] border-[#bfc3ca]' : 'bg-white border-[#dce0e6]'
         }`}
       >
-        <div className="flex items-center gap-2.5 text-[14px]">
+        <div className="flex items-center gap-2.5 text-[0.875rem]">
           <img
             src="/assets/aca10.svg"
             alt=""
@@ -277,7 +277,7 @@ export const PodcastsPage: React.FC = () => {
           <button
             type="button"
             onClick={() => toggleSaved(selectedPodcast.id)}
-            className={`h-[40px] px-4 rounded-[6px] border text-[13px] font-semibold flex items-center gap-2 cursor-pointer ${
+            className={`h-[40px] px-4 rounded-[6px] border text-[0.8125rem] font-semibold flex items-center gap-2 cursor-pointer ${
               isSaved
                 ? highContrast
                   ? 'bg-[#ffd700] border-[#ffd700] text-[#1e1e1e]'
@@ -298,7 +298,7 @@ export const PodcastsPage: React.FC = () => {
           <button
             type="button"
             onClick={handleShare}
-            className={`h-[40px] px-4 rounded-[6px] border text-[13px] font-semibold flex items-center gap-2 cursor-pointer ${
+            className={`h-[40px] px-4 rounded-[6px] border text-[0.8125rem] font-semibold flex items-center gap-2 cursor-pointer ${
               highContrast
                 ? 'bg-[#121212] border-[#bfc3ca] text-white'
                 : 'bg-white border-[#dce0e6] text-[#111827] hover:bg-[#f4f5f7]'
@@ -319,9 +319,9 @@ export const PodcastsPage: React.FC = () => {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-[10px]">
             <span className={`w-[4px] h-[24px] ${highContrast ? 'bg-[#ffd700]' : 'bg-[#d32f2f]'}`} />
-            <h2 className="text-[22px] font-normal">Más episodios</h2>
+            <h2 className="text-[1.375rem] font-normal">Más episodios</h2>
           </div>
-          <span className={`text-[12px] ${highContrast ? 'text-[#9ca3af]' : 'text-[#596273]'}`}>
+          <span className={`text-[0.75rem] ${highContrast ? 'text-[#9ca3af]' : 'text-[#596273]'}`}>
             Las Imperdibles de Correo
           </span>
         </div>
@@ -336,7 +336,7 @@ export const PodcastsPage: React.FC = () => {
             >
               <div>
                 <div className="bg-[#1a365d] px-5 py-4 flex items-center justify-between text-white">
-                  <span className={`font-black italic text-[20px] ${highContrast ? 'text-[#ffd700]' : 'text-white'}`}>
+                  <span className={`font-black italic text-[1.25rem] ${highContrast ? 'text-[#ffd700]' : 'text-white'}`}>
                     CORREO
                   </span>
                   <div className="flex items-center gap-[3px] h-[20px]" aria-hidden="true">
@@ -347,11 +347,11 @@ export const PodcastsPage: React.FC = () => {
                 </div>
 
                 <div className="p-5 flex flex-col gap-2.5">
-                  <span className={`text-[11px] font-extrabold uppercase ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'}`}>
+                  <span className={`text-[0.6875rem] font-extrabold uppercase ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'}`}>
                     {ep.category}
                   </span>
-                  <h3 className="font-lora font-bold text-[21px] leading-[1.25]">{ep.title}</h3>
-                  <p className={`text-[14px] leading-[1.5] ${highContrast ? 'text-[#e5e7eb]' : 'text-[#596273]'}`}>
+                  <h3 className="font-lora font-bold text-[1.3125rem] leading-[1.25]">{ep.title}</h3>
+                  <p className={`text-[0.875rem] leading-[1.5] ${highContrast ? 'text-[#e5e7eb]' : 'text-[#596273]'}`}>
                     {ep.description}
                   </p>
                 </div>
@@ -365,7 +365,7 @@ export const PodcastsPage: React.FC = () => {
                       navigateToPodcasts(ep);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className={`h-[38px] px-4 rounded-[6px] border text-[13px] font-semibold flex items-center gap-2 cursor-pointer ${
+                    className={`h-[38px] px-4 rounded-[6px] border text-[0.8125rem] font-semibold flex items-center gap-2 cursor-pointer ${
                       highContrast
                         ? 'bg-[#121212] border-[#bfc3ca] text-white hover:border-[#ffd700]'
                         : 'bg-[#f4f5f7] border-[#dce0e6] text-[#111827] hover:bg-[#e5e7eb]'
@@ -374,11 +374,11 @@ export const PodcastsPage: React.FC = () => {
                     <span>▶</span>
                     <span>Ver episodio</span>
                   </button>
-                  <span className={`text-[12px] ${highContrast ? 'text-[#9ca3af]' : 'text-[#596273]'}`}>
+                  <span className={`text-[0.75rem] ${highContrast ? 'text-[#9ca3af]' : 'text-[#596273]'}`}>
                     {ep.duration}
                   </span>
                 </div>
-                <p className={`text-[11px] ${highContrast ? 'text-[#9ca3af]' : 'text-[#596273]'}`}>
+                <p className={`text-[0.6875rem] ${highContrast ? 'text-[#9ca3af]' : 'text-[#596273]'}`}>
                   {ep.author}
                 </p>
               </div>
@@ -391,7 +391,7 @@ export const PodcastsPage: React.FC = () => {
       <section className="flex flex-col gap-4">
         <div className="flex items-center gap-[10px]">
           <span className={`w-[4px] h-[24px] ${highContrast ? 'bg-[#ffd700]' : 'bg-[#d32f2f]'}`} />
-          <h2 className="text-[22px] font-normal">En este episodio</h2>
+          <h2 className="text-[1.375rem] font-normal">En este episodio</h2>
         </div>
 
         <div
@@ -413,10 +413,10 @@ export const PodcastsPage: React.FC = () => {
                 highContrast ? 'hover:bg-[#2d2d2d]' : 'hover:bg-[#f4f5f7]'
               }`}
             >
-              <span className={`text-[13px] font-bold w-[48px] ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'}`}>
+              <span className={`text-[0.8125rem] font-bold w-[48px] ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'}`}>
                 {ch.time}
               </span>
-              <span className="text-[15px] font-medium">{ch.title}</span>
+              <span className="text-[0.9375rem] font-medium">{ch.title}</span>
             </button>
           ))}
         </div>
@@ -428,13 +428,13 @@ export const PodcastsPage: React.FC = () => {
           highContrast ? 'bg-[#1e1e1e] border-[#bfc3ca]' : 'bg-[#edf2f8] border-[#dce0e6]'
         }`}
       >
-        <span className={`text-[11px] font-extrabold uppercase tracking-wider ${highContrast ? 'text-[#ffd700]' : 'text-[#1a365d]'}`}>
+        <span className={`text-[0.6875rem] font-extrabold uppercase tracking-wider ${highContrast ? 'text-[#ffd700]' : 'text-[#1a365d]'}`}>
           DOS MIRADAS, UN PAÍS
         </span>
-        <p className="font-lora font-bold text-[22px]">Agenda política y debate legislativo.</p>
+        <p className="font-lora font-bold text-[1.375rem]">Agenda política y debate legislativo.</p>
         <span className={`w-[32px] h-[3px] ${highContrast ? 'bg-[#ffd700]' : 'bg-[#d32f2f]'}`} />
-        <p className="font-lora font-bold text-[22px]">Las claves de la actualidad regional.</p>
-        <p className={`text-[13px] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
+        <p className="font-lora font-bold text-[1.375rem]">Las claves de la actualidad regional.</p>
+        <p className={`text-[0.8125rem] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
           Un recorrido editorial para distinguir las etapas del debate y conservar el contexto de cada territorio.
         </p>
       </div>
