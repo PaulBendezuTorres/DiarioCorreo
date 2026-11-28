@@ -61,8 +61,8 @@ export const SeccionPage: React.FC = () => {
               type="button"
               onClick={() => navigateToSearch(topic)}
               className={`h-[36px] px-4 rounded-[6px] border text-[0.8125rem] font-medium cursor-pointer transition-colors ${highContrast
-                  ? 'bg-[#1e1e1e] border-[#bfc3ca] text-white hover:border-[#ffd700]'
-                  : 'bg-white border-[#dce0e6] text-[#111827] hover:border-[#1a365d]'
+                ? 'bg-[#1e1e1e] border-[#bfc3ca] text-white hover:border-[#ffd700]'
+                : 'bg-white border-[#dce0e6] text-[#111827] hover:border-[#1a365d]'
                 }`}
             >
               {topic}
@@ -74,8 +74,8 @@ export const SeccionPage: React.FC = () => {
       {/* Horizontal Featured Article */}
       <article
         className={`rounded-[12px] overflow-hidden border grid grid-cols-1 lg:grid-cols-[1.08fr_1fr] transition-colors ${highContrast
-            ? 'bg-[#1e1e1e] border-[#bfc3ca]'
-            : 'bg-white border-transparent shadow-[0px_4px_16px_0px_rgba(17,24,39,0.04)]'
+          ? 'bg-[#1e1e1e] border-[#bfc3ca]'
+          : 'bg-white border-transparent shadow-[0px_4px_16px_0px_rgba(17,24,39,0.04)]'
           }`}
       >
         <button
@@ -131,8 +131,8 @@ export const SeccionPage: React.FC = () => {
                 )
               }
               className={`h-[44px] px-[14px] rounded-[6px] flex items-center gap-2 text-[0.875rem] font-semibold cursor-pointer ${highContrast
-                  ? 'bg-[#ffd700] text-[#1e1e1e]'
-                  : 'bg-[#edf2f8] text-[#1a365d] hover:bg-[#dce6f2]'
+                ? 'bg-[#ffd700] text-[#1e1e1e]'
+                : 'bg-[#edf2f8] text-[#1a365d] hover:bg-[#dce6f2]'
                 }`}
             >
               <img
@@ -179,8 +179,8 @@ export const SeccionPage: React.FC = () => {
                   type="button"
                   onClick={() => navigateToArticle(note)}
                   className={`self-start h-[40px] px-4 rounded-[6px] border text-[0.8125rem] font-semibold flex items-center gap-2 cursor-pointer transition-colors ${highContrast
-                      ? 'bg-[#121212] border-[#bfc3ca] text-white hover:border-[#ffd700]'
-                      : 'bg-white border-[#dce0e6] text-[#111827] hover:bg-[#f4f5f7]'
+                    ? 'bg-[#121212] border-[#bfc3ca] text-white hover:border-[#ffd700]'
+                    : 'bg-white border-[#dce0e6] text-[#111827] hover:bg-[#f4f5f7]'
                     }`}
                 >
                   <span>→</span>
@@ -283,8 +283,8 @@ export const SeccionPage: React.FC = () => {
           type="button"
           onClick={() => setIsRegionModalOpen(true)}
           className={`h-[44px] px-5 rounded-[6px] flex items-center gap-2 text-[0.875rem] font-semibold cursor-pointer ${highContrast
-              ? 'bg-[#ffd700] text-[#1e1e1e]'
-              : 'bg-[#1a365d] text-white hover:bg-[#142a4a]'
+            ? 'bg-[#ffd700] text-[#1e1e1e]'
+            : 'bg-[#1a365d] text-white hover:bg-[#142a4a]'
             }`}
         >
           <img

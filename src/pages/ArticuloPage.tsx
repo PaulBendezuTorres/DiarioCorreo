@@ -90,9 +90,8 @@ export const ArticuloPage: React.FC = () => {
 
       {/* Audio & Action Bar */}
       <div
-        className={`rounded-[12px] px-5 py-3.5 border flex flex-wrap items-center justify-between gap-4 ${
-          highContrast ? 'bg-[#1e1e1e] border-[#bfc3ca]' : 'bg-white border-[#dce0e6]'
-        }`}
+        className={`rounded-[12px] px-5 py-3.5 border flex flex-wrap items-center justify-between gap-4 ${highContrast ? 'bg-[#1e1e1e] border-[#bfc3ca]' : 'bg-white border-[#dce0e6]'
+          }`}
       >
         <div className="flex items-center gap-4">
           <button
@@ -105,9 +104,8 @@ export const ArticuloPage: React.FC = () => {
                   : 'Pausar lectura'
                 : 'Escuchar este artículo'
             }
-            className={`w-[40px] h-[40px] rounded-full flex items-center justify-center cursor-pointer transition-transform hover:scale-105 ${
-              highContrast ? 'bg-[#ffd700] text-[#1e1e1e]' : 'bg-[#d32f2f] text-white'
-            }`}
+            className={`w-[40px] h-[40px] rounded-full flex items-center justify-center cursor-pointer transition-transform hover:scale-105 ${highContrast ? 'bg-[#ffd700] text-[#1e1e1e]' : 'bg-[#d32f2f] text-white'
+              }`}
           >
             {isArticleReading && !isReadingPaused ? (
               <span className="font-bold text-[0.75rem]">❚❚</span>
@@ -118,8 +116,8 @@ export const ArticuloPage: React.FC = () => {
           <span className="text-[0.8125rem] font-bold tabular-nums">
             {isArticleReading
               ? `${String(Math.floor(readingElapsedSec / 60)).padStart(2, '0')}:${String(
-                  readingElapsedSec % 60
-                ).padStart(2, '0')} / ${String(Math.floor(readingTotalSec / 60)).padStart(2, '0')}:00`
+                readingElapsedSec % 60
+              ).padStart(2, '0')} / ${String(Math.floor(readingTotalSec / 60)).padStart(2, '0')}:00`
               : '4 min'}
           </span>
           <span className={`text-[0.875rem] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
@@ -135,15 +133,14 @@ export const ArticuloPage: React.FC = () => {
           <button
             type="button"
             onClick={() => toggleSaved(selectedArticle.id)}
-            className={`h-[40px] px-4 rounded-[6px] border text-[0.8125rem] font-semibold flex items-center gap-2 cursor-pointer ${
-              isSaved
+            className={`h-[40px] px-4 rounded-[6px] border text-[0.8125rem] font-semibold flex items-center gap-2 cursor-pointer ${isSaved
                 ? highContrast
                   ? 'bg-[#ffd700] border-[#ffd700] text-[#1e1e1e]'
                   : 'bg-[#edf2f8] border-[#1a365d] text-[#1a365d]'
                 : highContrast
-                ? 'bg-[#121212] border-[#bfc3ca] text-white'
-                : 'bg-white border-[#dce0e6] text-[#111827] hover:bg-[#f4f5f7]'
-            }`}
+                  ? 'bg-[#121212] border-[#bfc3ca] text-white'
+                  : 'bg-white border-[#dce0e6] text-[#111827] hover:bg-[#f4f5f7]'
+              }`}
           >
             <img
               src="/assets/e5422.svg"
@@ -156,11 +153,10 @@ export const ArticuloPage: React.FC = () => {
           <button
             type="button"
             onClick={handleShare}
-            className={`h-[40px] px-4 rounded-[6px] border text-[0.8125rem] font-semibold flex items-center gap-2 cursor-pointer ${
-              highContrast
+            className={`h-[40px] px-4 rounded-[6px] border text-[0.8125rem] font-semibold flex items-center gap-2 cursor-pointer ${highContrast
                 ? 'bg-[#121212] border-[#bfc3ca] text-white'
                 : 'bg-white border-[#dce0e6] text-[#111827] hover:bg-[#f4f5f7]'
-            }`}
+              }`}
           >
             <img
               src="/assets/749b3.svg"
@@ -191,9 +187,8 @@ export const ArticuloPage: React.FC = () => {
           </figure>
 
           <div
-            className={`rounded-[12px] p-6 md:p-10 border flex flex-col gap-6 ${
-              highContrast ? 'bg-[#1e1e1e] border-[#bfc3ca]' : 'bg-white border-[#dce0e6]/60'
-            }`}
+            className={`rounded-[12px] p-6 md:p-10 border flex flex-col gap-6 ${highContrast ? 'bg-[#1e1e1e] border-[#bfc3ca]' : 'bg-white border-[#dce0e6]/60'
+              }`}
           >
             <p className="text-[1.0625rem] leading-[1.7]">{selectedArticle.body.lead}</p>
 
@@ -203,9 +198,8 @@ export const ArticuloPage: React.FC = () => {
                 {sec.paragraphs.map((p, idx) => (
                   <p
                     key={idx}
-                    className={`text-[1rem] leading-[1.7] ${
-                      highContrast ? 'text-[#e5e7eb]' : 'text-[#374151]'
-                    }`}
+                    className={`text-[1rem] leading-[1.7] ${highContrast ? 'text-[#e5e7eb]' : 'text-[#374151]'
+                      }`}
                   >
                     {p}
                   </p>
@@ -226,11 +220,10 @@ export const ArticuloPage: React.FC = () => {
                 key={tag}
                 type="button"
                 onClick={() => navigateToSearch(tag)}
-                className={`h-[34px] px-3.5 rounded-[6px] border text-[0.8125rem] font-medium cursor-pointer ${
-                  highContrast
+                className={`h-[34px] px-3.5 rounded-[6px] border text-[0.8125rem] font-medium cursor-pointer ${highContrast
                     ? 'bg-[#1e1e1e] border-[#bfc3ca] text-white hover:border-[#ffd700]'
                     : 'bg-white border-[#dce0e6] text-[#111827] hover:border-[#1a365d]'
-                }`}
+                  }`}
               >
                 {tag}
               </button>
@@ -255,9 +248,8 @@ export const ArticuloPage: React.FC = () => {
                 setActiveVideo(VIDEO_FEATURE);
               }
             }}
-            className={`rounded-[12px] overflow-hidden border cursor-pointer group ${
-              highContrast ? 'bg-[#1e1e1e] border-[#bfc3ca]' : 'bg-white border-transparent shadow-sm'
-            }`}
+            className={`rounded-[12px] overflow-hidden border cursor-pointer group ${highContrast ? 'bg-[#1e1e1e] border-[#bfc3ca]' : 'bg-white border-transparent shadow-sm'
+              }`}
           >
             <div className="relative h-[180px] w-full overflow-hidden">
               <img src={VIDEO_FEATURE.image} alt={VIDEO_FEATURE.title} className="w-full h-full object-cover" />
@@ -282,9 +274,8 @@ export const ArticuloPage: React.FC = () => {
 
           <article
             onClick={() => navigateToArticle(SIDEBAR_REGIONAL)}
-            className={`rounded-[12px] overflow-hidden border cursor-pointer group ${
-              highContrast ? 'bg-[#1e1e1e] border-[#bfc3ca]' : 'bg-white border-transparent shadow-sm'
-            }`}
+            className={`rounded-[12px] overflow-hidden border cursor-pointer group ${highContrast ? 'bg-[#1e1e1e] border-[#bfc3ca]' : 'bg-white border-transparent shadow-sm'
+              }`}
           >
             <div className="h-[160px] w-full overflow-hidden">
               <img src={SIDEBAR_REGIONAL.image} alt={SIDEBAR_REGIONAL.title} className="w-full h-full object-cover" />
@@ -313,9 +304,8 @@ export const ArticuloPage: React.FC = () => {
             <article
               key={item.id}
               onClick={() => navigateToArticle(item)}
-              className={`rounded-[12px] overflow-hidden border cursor-pointer group ${
-                highContrast ? 'bg-[#1e1e1e] border-[#bfc3ca]' : 'bg-white border-transparent shadow-sm'
-              }`}
+              className={`rounded-[12px] overflow-hidden border cursor-pointer group ${highContrast ? 'bg-[#1e1e1e] border-[#bfc3ca]' : 'bg-white border-transparent shadow-sm'
+                }`}
             >
               <div className="h-[180px] w-full overflow-hidden">
                 <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
