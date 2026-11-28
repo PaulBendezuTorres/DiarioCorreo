@@ -24,6 +24,7 @@ export const Header: React.FC = () => {
     increaseFont,
     decreaseFont,
     toggleReading,
+    stopReading,
     toggleVoiceListening,
     applyAdaptiveProfile,
   } = useApp();
@@ -131,12 +132,16 @@ export const Header: React.FC = () => {
           </button>
           <button
             type="button"
-            onClick={() =>
-              toggleReading(
-                'hero-headline',
-                `${MAIN_HERO_ARTICLE.title} ${MAIN_HERO_ARTICLE.summary}`
-              )
-            }
+            onClick={() => {
+              if (isReading) {
+                stopReading();
+              } else {
+                toggleReading(
+                  'hero-headline',
+                  `${MAIN_HERO_ARTICLE.title} ${MAIN_HERO_ARTICLE.summary}`
+                );
+              }
+            }}
             aria-pressed={isReading}
             className={`h-[44px] min-w-[44px] px-[14px] rounded-[6px] text-[14px] font-semibold cursor-pointer transition-colors flex items-center gap-2 ${isReading
                 ? 'bg-[#d32f2f] border border-[#d32f2f] text-white'

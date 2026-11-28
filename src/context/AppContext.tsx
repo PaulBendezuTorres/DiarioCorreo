@@ -266,13 +266,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const stopVoiceListening = useCallback(() => {
     if (recognitionRef.current) {
       try {
-        recognitionRef.current.stop();
+        recognitionRef.current.onstart = null;
+        recognitionRef.current.onresult = null;
+        recognitionRef.current.onerror = null;
+        recognitionRef.current.onend = null;
+        recognitionRef.current.abort();
       } catch {
         // ignore
       }
       recognitionRef.current = null;
     }
     setIsVoiceListening(false);
+    setVoiceFeedback(null);
   }, []);
 
   const startVoiceListening = useCallback(() => {

@@ -48,28 +48,26 @@ export const EasyReadBox: React.FC<EasyReadBoxProps> = ({ article }) => {
           type="button"
           onClick={handleToggle}
           aria-expanded={isOpen}
-          className={`min-h-[44px] px-[14px] py-2 rounded-[6px] border flex items-center gap-2 text-[0.875rem] font-semibold cursor-pointer transition-colors ${
-            isOpen
+          className={`min-h-[44px] px-[14px] py-2 rounded-[6px] border flex items-center gap-2 text-[0.875rem] font-semibold cursor-pointer transition-colors ${isOpen
               ? highContrast
                 ? 'bg-[#ffd700] border-[#ffd700] text-[#000000]'
                 : 'bg-[#1a365d] border-[#1a365d] text-white'
               : highContrast
-              ? 'bg-[#121212] border-[#ffd700] text-[#ffd700] hover:bg-[#1e1e1e]'
-              : 'bg-white border-[#dce0e6] text-[#1a365d] hover:bg-[#edf2f8]'
-          }`}
+                ? 'bg-[#121212] border-[#ffd700] text-[#ffd700] hover:bg-[#1e1e1e]'
+                : 'bg-white border-[#dce0e6] text-[#1a365d] hover:bg-[#edf2f8]'
+            }`}
         >
           <img
             src="/assets/aca10.svg"
             alt=""
-            className={`w-[16px] h-[16px] ${
-              isOpen
+            className={`w-[16px] h-[16px] ${isOpen
                 ? highContrast
                   ? 'brightness-0'
                   : 'invert'
                 : highContrast
-                ? 'invert'
-                : ''
-            }`}
+                  ? 'invert'
+                  : ''
+              }`}
           />
           <span>{isOpen ? 'Ocultar lectura fácil' : 'Resumir en lectura fácil'}</span>
         </button>
@@ -80,17 +78,15 @@ export const EasyReadBox: React.FC<EasyReadBoxProps> = ({ article }) => {
           role="region"
           aria-live="polite"
           aria-label="Resumen en lectura fácil generado por IA"
-          className={`rounded-[10px] p-4 sm:p-5 border flex flex-col gap-3 ${
-            highContrast
+          className={`rounded-[10px] p-4 sm:p-5 border flex flex-col gap-3 ${highContrast
               ? 'bg-[#121212] border-[#ffd700] text-white'
               : 'bg-[#edf2f8] border-[#dce0e6] text-[#111827]'
-          }`}
+            }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span
-              className={`text-[0.75rem] font-extrabold uppercase tracking-wider ${
-                highContrast ? 'text-[#ffd700]' : 'text-[#1a365d]'
-              }`}
+              className={`text-[0.75rem] font-extrabold uppercase tracking-wider ${highContrast ? 'text-[#ffd700]' : 'text-[#1a365d]'
+                }`}
             >
               Lectura Fácil — 3 puntos clave
             </span>
@@ -99,8 +95,8 @@ export const EasyReadBox: React.FC<EasyReadBoxProps> = ({ article }) => {
                 {summary.source === 'gemini'
                   ? 'Generado con Gemini IA'
                   : summary.source === 'cache'
-                  ? 'Desde caché local (S/ 0)'
-                  : 'Resumen cognitivo local'}
+                    ? 'Desde caché local (S/ 0)'
+                    : 'Resumen cognitivo local'}
               </span>
             )}
           </div>
@@ -117,9 +113,8 @@ export const EasyReadBox: React.FC<EasyReadBoxProps> = ({ article }) => {
                 </ul>
 
                 <div
-                  className={`pt-2.5 mt-1 border-t text-[0.8125rem] ${
-                    highContrast ? 'border-[#374151] text-[#e5e7eb]' : 'border-[#dce0e6] text-[#374151]'
-                  }`}
+                  className={`pt-2.5 mt-1 border-t text-[0.8125rem] ${highContrast ? 'border-[#374151] text-[#e5e7eb]' : 'border-[#dce0e6] text-[#374151]'
+                    }`}
                 >
                   <strong>Descripción de imagen (lectores de pantalla):</strong> {summary.imageAlt}
                 </div>
