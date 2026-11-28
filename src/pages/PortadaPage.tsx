@@ -17,12 +17,21 @@ export const PortadaPage: React.FC = () => {
     activeRegion,
     highContrast,
     isReading,
+    isReadingPaused,
     readingTargetId,
+    readingElapsedSec,
+    readingTotalSec,
     setActiveRegion,
     setIsRegionModalOpen,
     navigateToArticle,
     toggleReading,
   } = useApp();
+
+  const formatClock = (sec: number) => {
+    const m = Math.floor(sec / 60).toString().padStart(2, '0');
+    const s = Math.floor(sec % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+  };
 
   const isRegional = activeRegion !== 'Nacional';
   const heroArticle = isRegional
@@ -146,7 +155,11 @@ return (
               className={`text-[1rem] md:text-[1.0625rem] leading-[1.55] ${highContrast ? 'text-[#e5e7eb]' : 'text-[#596273]'
                 }`}
             >
-              {heroArticle.summary}
+              <WordHighlightText
+                text={heroArticle.summary}
+                targetId="hero-headline"
+                wordOffset={heroArticle.title.trim().split(/\s+/).length}
+              />
             </p>
 
             <p className={`text-[0.75rem] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
@@ -154,15 +167,15 @@ return (
             </p>
 
             <div
-              className={`pt-[16px] border-t flex items-center gap-[16px] ${highContrast ? 'border-[#374151]' : 'border-[#dce0e6]'
+              className={`pt-[16px] border-t flex flex-wrap items-center gap-[16px] ${highContrast ? 'border-[#374151]' : 'border-[#dce0e6]'
                 }`}
             >
               <button
                 type="button"
                 onClick={() =>
-                  toggleReading('hero-headline', `${heroArticle.title}. ${heroArticle.summary}`)
+                  toggleReading('hero-headline', `${heroArticle.title} ${heroArticle.summary}`)
                 }
-                className={`h-[44px] px-[14px] rounded-[6px] border flex items-center gap-[8px] text-[0.875rem] font-semibold cursor-pointer transition-colors ${highContrast
+                className={`min-h-[44px] px-[14px] py-2 rounded-[6px] border flex items-center gap-[8px] text-[0.875rem] font-semibold cursor-pointer transition-colors ${highContrast
                     ? 'bg-[#ffd700] border-[#ffd700] text-[#1e1e1e] hover:bg-[#facc15]'
                     : 'bg-[#edf2f8] border-[#edf2f8] text-[#1a365d] hover:bg-[#dce6f2]'
                   }`}
@@ -172,7 +185,13 @@ return (
                   alt=""
                   className={`w-[20px] h-[20px] ${highContrast ? 'brightness-0' : ''}`}
                 />
-                <span>{isHeroPlaying ? 'Pausar este artículo' : 'Escuchar este artículo'}</span>
+                <span>
+                  {isHeroPlaying
+                    ? isReadingPaused
+                      ? 'Reanudar este artículo'
+                      : 'Pausar este artículo'
+                    : 'Escuchar este artículo'}
+                </span>
               </button>
 
               {isHeroPlaying ? (
@@ -182,13 +201,18 @@ return (
                       <span
                         key={i}
                         style={{ height: `${h}px`, animationDelay: `${i * 0.1}s` }}
-                        className={`w-[3px] rounded-[2px] animate-wave ${highContrast ? 'bg-[#ffd700]' : 'bg-[#d32f2f]'
-                          }`}
+                        className={`w-[3px] rounded-[2px] ${
+                          isReadingPaused ? '' : 'animate-wave'
+                        } ${highContrast ? 'bg-[#ffd700]' : 'bg-[#d32f2f]'}`}
                       />
                     ))}
                   </div>
-                  <span className={`text-[0.75rem] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
-                    Leyendo...
+                  <span
+                    className={`text-[0.8125rem] font-semibold tabular-nums ${
+                      highContrast ? 'text-[#ffd700]' : 'text-[#596273]'
+                    }`}
+                  >
+                    {formatClock(readingElapsedSec)} / {formatClock(readingTotalSec)}
                   </span>
                 </div>
               ) : (

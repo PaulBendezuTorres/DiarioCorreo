@@ -14,8 +14,7 @@ const AppShell: React.FC = () => {
 
   return (
     <div
-      className={`min-h-screen flex flex-col transition-colors ${
-        highContrast ? 'bg-[#000000] text-white' : 'bg-[#f4f5f7] text-[#111827]'
+      className={`min-h-screen flex flex-col transition-colors ${highContrast ? 'bg-[#000000] text-white' : 'bg-[#f4f5f7] text-[#111827]'
       }`}
     >
       <Header />

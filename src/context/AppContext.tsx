@@ -15,8 +15,11 @@ interface AppContextType {
   highContrast: boolean;
   fontScale: number;
   isReading: boolean;
+  isReadingPaused: boolean;
   readingTargetId: string | null;
   readingWordIndex: number;
+  readingElapsedSec: number;
+  readingTotalSec: number;
   savedIds: string[];
   navigateToPortada: () => void;
   navigateToSection: (section: SectionName) => void;
@@ -49,11 +52,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [highContrast, setHighContrast] = useState<boolean>(false);
   const [fontScale, setFontScale] = useState<number>(1);
   const [isReading, setIsReading] = useState<boolean>(false);
+  const [isReadingPaused, setIsReadingPaused] = useState<boolean>(false);
   const [readingTargetId, setReadingTargetId] = useState<string | null>(null);
   const [readingWordIndex, setReadingWordIndex] = useState<number>(-1);
+  const [readingElapsedSec, setReadingElapsedSec] = useState<number>(0);
+  const readingTotalSec = 240; // 04:00
   const [savedIds, setSavedIds] = useState<string[]>([]);
 
   const readingTimerRef = useRef<number | null>(null);
+  const clockTimerRef = useRef<number | null>(null);
+  const wordIndexRef = useRef<number>(0);
+  const wordsLengthRef = useRef<number>(0);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-contrast', highContrast ? 'high' : 'normal');
@@ -63,65 +72,109 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     document.documentElement.style.setProperty('--font-scale', String(fontScale));
   }, [fontScale]);
 
-  const stopReading = useCallback(() => {
+  const clearReadingTimers = useCallback(() => {
     if (readingTimerRef.current !== null) {
       window.clearInterval(readingTimerRef.current);
       readingTimerRef.current = null;
     }
+    if (clockTimerRef.current !== null) {
+      window.clearInterval(clockTimerRef.current);
+      clockTimerRef.current = null;
+    }
+  }, []);
+
+  const stopReading = useCallback(() => {
+    clearReadingTimers();
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
     setIsReading(false);
+    setIsReadingPaused(false);
     setReadingTargetId(null);
     setReadingWordIndex(-1);
-  }, []);
+    setReadingElapsedSec(0);
+    wordIndexRef.current = 0;
+  }, [clearReadingTimers]);
+
+  const startTimers = useCallback(() => {
+    clearReadingTimers();
+    readingTimerRef.current = window.setInterval(() => {
+      wordIndexRef.current += 1;
+      if (wordIndexRef.current >= wordsLengthRef.current) {
+        stopReading();
+      } else {
+        setReadingWordIndex(wordIndexRef.current);
+      }
+    }, 360);
+
+    clockTimerRef.current = window.setInterval(() => {
+      setReadingElapsedSec((prev) => Math.min(readingTotalSec, prev + 1));
+    }, 1000);
+  }, [clearReadingTimers, readingTotalSec, stopReading]);
 
   const toggleReading = useCallback(
     (targetId: string, textToRead: string) => {
       if (isReading && readingTargetId === targetId) {
-        stopReading();
+        if (!isReadingPaused) {
+          clearReadingTimers();
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.pause();
+          }
+          setIsReadingPaused(true);
+        } else {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.resume();
+          }
+          setIsReadingPaused(false);
+          startTimers();
+        }
         return;
       }
+
       stopReading();
 
-      const words = textToRead.trim().split(/\s+/);
+      const cleanText = textToRead.trim();
+      const words = cleanText.split(/\s+/);
+      wordsLengthRef.current = words.length;
+      wordIndexRef.current = 0;
+
       setIsReading(true);
+      setIsReadingPaused(false);
       setReadingTargetId(targetId);
       setReadingWordIndex(0);
+      setReadingElapsedSec(0);
 
       if ('speechSynthesis' in window) {
-        const utterance = new SpeechSynthesisUtterance(textToRead);
+        const utterance = new SpeechSynthesisUtterance(cleanText);
         utterance.lang = 'es-PE';
         utterance.rate = 1.0;
+        utterance.onboundary = (event) => {
+          if (event.name === 'word') {
+            const spokenPrefix = cleanText.slice(0, event.charIndex).trim();
+            const spokenIdx = spokenPrefix ? spokenPrefix.split(/\s+/).length : 0;
+            wordIndexRef.current = spokenIdx;
+            setReadingWordIndex(spokenIdx);
+          }
+        };
         utterance.onend = () => {
           stopReading();
         };
         window.speechSynthesis.speak(utterance);
       }
 
-      let idx = 0;
-      readingTimerRef.current = window.setInterval(() => {
-        idx += 1;
-        if (idx >= words.length) {
-          stopReading();
-        } else {
-          setReadingWordIndex(idx);
-        }
-      }, 360);
+      startTimers();
     },
-    [isReading, readingTargetId, stopReading]
+    [isReading, isReadingPaused, readingTargetId, clearReadingTimers, startTimers, stopReading]
   );
 
   useEffect(() => {
     return () => {
-      if (readingTimerRef.current !== null) {
-        window.clearInterval(readingTimerRef.current);
-      }
+      clearReadingTimers();
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
     };
-  }, []);
+  }, [clearReadingTimers]);
 
   const navigateToPortada = useCallback(() => {
     setActiveRegionState('Nacional');
@@ -205,8 +258,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         highContrast,
         fontScale,
         isReading,
+        isReadingPaused,
         readingTargetId,
         readingWordIndex,
+        readingElapsedSec,
+        readingTotalSec,
         savedIds,
         navigateToPortada,
         navigateToSection,

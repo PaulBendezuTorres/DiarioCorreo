@@ -4,12 +4,14 @@ import { useApp } from '../context/AppContext';
 interface WordHighlightTextProps {
   text: string;
   targetId: string;
+  wordOffset?: number;
   className?: string;
 }
 
 export const WordHighlightText: React.FC<WordHighlightTextProps> = ({
   text,
   targetId,
+  wordOffset = 0,
   className = '',
 }) => {
   const { isReading, readingTargetId, readingWordIndex, highContrast } = useApp();
@@ -24,15 +26,16 @@ export const WordHighlightText: React.FC<WordHighlightTextProps> = ({
   return (
     <span className={className}>
       {words.map((word, idx) => {
-        const isHighlighted = idx <= readingWordIndex;
+        const globalIdx = wordOffset + idx;
+        const isHighlighted = globalIdx <= readingWordIndex;
         return (
           <React.Fragment key={idx}>
             <span
               className={
                 isHighlighted
                   ? highContrast
-                    ? 'bg-[#ffd700] text-[#1e1e1e] px-[4px] rounded-[3px]'
-                    : 'bg-[#d32f2f] text-white px-[4px] rounded-[3px]'
+                    ? 'bg-[#ffd700] text-[#000000] px-[4px] rounded-[3px] transition-colors'
+                    : 'bg-[#d32f2f] text-white px-[4px] rounded-[3px] transition-colors'
                   : ''
               }
             >

@@ -14,7 +14,10 @@ export const ArticuloPage: React.FC = () => {
     selectedArticle,
     highContrast,
     isReading,
+    isReadingPaused,
     readingTargetId,
+    readingElapsedSec,
+    readingTotalSec,
     savedIds,
     navigateToPortada,
     navigateToSection,
@@ -94,20 +97,36 @@ export const ArticuloPage: React.FC = () => {
           <button
             type="button"
             onClick={() => toggleReading(`article-${selectedArticle.id}`, fullText)}
-            aria-label={isArticleReading ? 'Detener lectura' : 'Escuchar este artículo'}
+            aria-label={
+              isArticleReading
+                ? isReadingPaused
+                  ? 'Reanudar lectura'
+                  : 'Pausar lectura'
+                : 'Escuchar este artículo'
+            }
             className={`w-[40px] h-[40px] rounded-full flex items-center justify-center cursor-pointer transition-transform hover:scale-105 ${
               highContrast ? 'bg-[#ffd700] text-[#1e1e1e]' : 'bg-[#d32f2f] text-white'
             }`}
           >
-            {isArticleReading ? (
+            {isArticleReading && !isReadingPaused ? (
               <span className="font-bold text-[0.75rem]">❚❚</span>
             ) : (
               <span className="ml-0.5 text-[0.875rem]">▶</span>
             )}
           </button>
-          <span className="text-[0.8125rem] font-bold">4 min</span>
+          <span className="text-[0.8125rem] font-bold tabular-nums">
+            {isArticleReading
+              ? `${String(Math.floor(readingElapsedSec / 60)).padStart(2, '0')}:${String(
+                  readingElapsedSec % 60
+                ).padStart(2, '0')} / ${String(Math.floor(readingTotalSec / 60)).padStart(2, '0')}:00`
+              : '4 min'}
+          </span>
           <span className={`text-[0.875rem] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
-            {isArticleReading ? 'Reproduciendo lectura asistida...' : 'Escuchar este artículo'}
+            {isArticleReading
+              ? isReadingPaused
+                ? 'Lectura en pausa — pulsa ▶ para reanudar'
+                : 'Pausar este artículo'
+              : 'Escuchar este artículo'}
           </span>
         </div>
 
