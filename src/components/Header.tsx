@@ -256,7 +256,7 @@ export const Header: React.FC = () => {
         </div>
       </div>
 
-      {voiceFeedback && (
+      {voiceFeedback && (isVoiceListening || !voiceFeedback.startsWith('Escuchando')) && (
         <div
           role="status"
           aria-live="polite"

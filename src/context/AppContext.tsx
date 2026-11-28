@@ -331,6 +331,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         openRegionModal: () => setIsRegionModalOpen(true),
       });
       setVoiceFeedback(result.feedback);
+      setTimeout(() => {
+        setVoiceFeedback((prev) => (prev === result.feedback ? null : prev));
+      }, 4000);
     };
 
     recognition.onerror = (event: any) => {
@@ -349,6 +352,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     recognition.onend = () => {
       setIsVoiceListening(false);
+      setVoiceFeedback((prev) => (prev && prev.startsWith('Escuchando') ? null : prev));
     };
 
     recognitionRef.current = recognition;
