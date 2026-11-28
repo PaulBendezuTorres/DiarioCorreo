@@ -36,6 +36,7 @@ Este documento registra la arquitectura, decisiones técnicas, estilos de Figma 
 - Onda de sonido animada junto al reloj de progreso en vivo (`MM:SS / 04:00`).
 - Resaltado sincronizado en rojo brillante (`#d32f2f`, o `#ffd700` en alto contraste) palabra por palabra en titular y resumen/texto usando `SpeechSynthesisUtterance` + respaldo de temporizador.
 
-### Fase 5: Multimedia, Video, Podcast y Transcripción (Pendiente)
-- Modal/reproductor de video al pulsar `▷` en la tarjeta de video (`02:45`).
-- Verificación integral de transcripción, copia al portapapeles, reproductor completo de podcasts y capítulos.
+### Fase 5: Multimedia, Video, Podcast y Transcripción ✅
+- Modal de reproductor de video (`src/components/VideoModal.tsx`) al pulsar `▷` en la tarjeta de video (`02:45`), con controles de reproducción/pausa, barra de progreso, subtítulos (`CC`), confinamiento de foco y enlace a la nota completa.
+- Tarjeta de Podcast (`src/components/PodcastCard.tsx`) con `Ver transcripción`, `Cerrar` y `Copiar texto` al portapapeles.
+- Vista completa de Podcasts (`src/pages/PodcastsPage.tsx`) con botón rojo de reproducir/pausar, barra de tiempo deslizable, selector de velocidad (`1x`, `1.5x`, `2x`), grilla de episodios, capítulos interactivos y sección de **Transcripción completa** con botón de copia.

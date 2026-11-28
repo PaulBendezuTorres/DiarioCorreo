@@ -16,6 +16,7 @@ export const SeccionPage: React.FC = () => {
     navigateToArticle,
     navigateToSearch,
     setIsRegionModalOpen,
+    setActiveVideo,
     toggleReading,
   } = useApp();
 
@@ -200,7 +201,15 @@ export const SeccionPage: React.FC = () => {
           </div>
 
           <article
-            onClick={() => navigateToArticle(VIDEO_FEATURE)}
+            tabIndex={0}
+            role="button"
+            onClick={() => setActiveVideo(VIDEO_FEATURE)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setActiveVideo(VIDEO_FEATURE);
+              }
+            }}
             className={`rounded-[12px] overflow-hidden border cursor-pointer group flex-1 ${highContrast ? 'bg-[#1e1e1e] border-[#bfc3ca]' : 'bg-white border-transparent shadow-sm'
               }`}
           >

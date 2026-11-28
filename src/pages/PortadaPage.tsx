@@ -22,6 +22,7 @@ export const PortadaPage: React.FC = () => {
     readingElapsedSec,
     readingTotalSec,
     setActiveRegion,
+    setActiveVideo,
     setIsRegionModalOpen,
     navigateToArticle,
     toggleReading,
@@ -228,7 +229,15 @@ return (
         <aside className="flex flex-col gap-[20px]">
           {/* Video Card */}
           <article
-            onClick={() => navigateToArticle(VIDEO_FEATURE)}
+            tabIndex={0}
+            role="button"
+            onClick={() => setActiveVideo(VIDEO_FEATURE)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setActiveVideo(VIDEO_FEATURE);
+              }
+            }}
             className={`rounded-[12px] overflow-hidden border cursor-pointer group transition-colors ${highContrast
                 ? 'bg-[#1e1e1e] border-[#bfc3ca]'
                 : 'bg-white border-transparent shadow-sm hover:shadow-md'

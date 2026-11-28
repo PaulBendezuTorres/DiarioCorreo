@@ -3,6 +3,7 @@ import { AppProvider, useApp } from './context/AppContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { RegionModal } from './components/RegionModal';
+import { VideoModal } from './components/VideoModal';
 import { PortadaPage } from './pages/PortadaPage';
 import { SeccionPage } from './pages/SeccionPage';
 import { ArticuloPage } from './pages/ArticuloPage';
@@ -27,6 +28,7 @@ const AppShell: React.FC = () => {
       </main>
       <Footer />
       <RegionModal />
+      <VideoModal />
     </div>
   );
 };

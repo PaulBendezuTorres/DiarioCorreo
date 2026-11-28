@@ -9,6 +9,7 @@ interface AppContextType {
   activeRegion: string;
   selectedArticle: ArticleItem;
   selectedPodcast: PodcastEpisode;
+  activeVideo: ArticleItem | null;
   searchQuery: string;
   isSearchDropdownOpen: boolean;
   isRegionModalOpen: boolean;
@@ -27,6 +28,7 @@ interface AppContextType {
   navigateToPodcasts: (episode?: PodcastEpisode) => void;
   navigateToSearch: (query: string) => void;
   setActiveRegion: (region: string) => void;
+  setActiveVideo: (video: ArticleItem | null) => void;
   setSearchQuery: (q: string) => void;
   setIsSearchDropdownOpen: (open: boolean) => void;
   setIsRegionModalOpen: (open: boolean) => void;
@@ -46,6 +48,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [activeRegion, setActiveRegionState] = useState<string>('Nacional');
   const [selectedArticle, setSelectedArticle] = useState<ArticleItem>(MAIN_HERO_ARTICLE);
   const [selectedPodcast, setSelectedPodcast] = useState<PodcastEpisode>(PODCAST_FEATURED);
+  const [activeVideo, setActiveVideo] = useState<ArticleItem | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isSearchDropdownOpen, setIsSearchDropdownOpen] = useState<boolean>(false);
   const [isRegionModalOpen, setIsRegionModalOpen] = useState<boolean>(false);
@@ -252,6 +255,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         activeRegion,
         selectedArticle,
         selectedPodcast,
+        activeVideo,
         searchQuery,
         isSearchDropdownOpen,
         isRegionModalOpen,
@@ -270,6 +274,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         navigateToPodcasts,
         navigateToSearch,
         setActiveRegion,
+        setActiveVideo,
         setSearchQuery,
         setIsSearchDropdownOpen,
         setIsRegionModalOpen,

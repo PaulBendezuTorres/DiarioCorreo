@@ -23,6 +23,7 @@ export const ArticuloPage: React.FC = () => {
     navigateToSection,
     navigateToArticle,
     navigateToSearch,
+    setActiveVideo,
     toggleReading,
     toggleSaved,
   } = useApp();
@@ -245,7 +246,15 @@ export const ArticuloPage: React.FC = () => {
           </div>
 
           <article
-            onClick={() => navigateToArticle(VIDEO_FEATURE)}
+            tabIndex={0}
+            role="button"
+            onClick={() => setActiveVideo(VIDEO_FEATURE)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setActiveVideo(VIDEO_FEATURE);
+              }
+            }}
             className={`rounded-[12px] overflow-hidden border cursor-pointer group ${
               highContrast ? 'bg-[#1e1e1e] border-[#bfc3ca]' : 'bg-white border-transparent shadow-sm'
             }`}

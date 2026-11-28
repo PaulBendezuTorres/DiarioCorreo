@@ -422,6 +422,46 @@ export const PodcastsPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Transcripción completa */}
+      <section id="transcripcion-completa" className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-[10px]">
+            <span className={`w-[4px] h-[24px] ${highContrast ? 'bg-[#ffd700]' : 'bg-[#d32f2f]'}`} />
+            <h2 className="text-[1.375rem] font-normal">Transcripción completa</h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              navigator.clipboard?.writeText(selectedPodcast.transcript.join('\n\n'));
+              setCopied(true);
+              setTimeout(() => setCopied(false), 2000);
+            }}
+            className={`min-h-[38px] px-3.5 rounded-[6px] border text-[0.8125rem] font-semibold flex items-center gap-2 cursor-pointer ${
+              highContrast
+                ? 'bg-[#121212] border-[#bfc3ca] text-white hover:border-[#ffd700]'
+                : 'bg-white border-[#dce0e6] text-[#111827] hover:bg-[#f4f5f7]'
+            }`}
+          >
+            <img
+              src="/assets/5d61a.svg"
+              alt=""
+              className={`w-[14px] h-[14px] ${highContrast ? 'invert' : ''}`}
+            />
+            <span>{copied ? 'Transcripción copiada' : 'Copiar texto'}</span>
+          </button>
+        </div>
+
+        <div
+          className={`rounded-[12px] p-6 border space-y-3 text-[0.9375rem] leading-[1.65] ${
+            highContrast ? 'bg-[#1e1e1e] border-[#bfc3ca] text-[#e5e7eb]' : 'bg-white border-[#dce0e6] text-[#374151]'
+          }`}
+        >
+          {selectedPodcast.transcript.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
       {/* Bottom Editorial Banner */}
       <div
         className={`rounded-[12px] p-6 md:p-8 border flex flex-col gap-3 ${
