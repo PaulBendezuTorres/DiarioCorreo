@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { MAIN_HERO_ARTICLE, SECTIONS, SUGGESTED_SEARCHES } from '../data/newsData';
 
@@ -14,12 +14,16 @@ export const Header: React.FC = () => {
     isVoiceListening,
     voiceFeedback,
     activeProfile,
+    user,
+    isSubscriber,
     navigateToPortada,
     navigateToSection,
     navigateToSearch,
     setSearchQuery,
     setIsSearchDropdownOpen,
     setIsRegionModalOpen,
+    openAuthModal,
+    setIsCorreoIAOpen,
     toggleHighContrast,
     increaseFont,
     decreaseFont,
@@ -33,6 +37,24 @@ export const Header: React.FC = () => {
   const searchWrapperRef = useRef<HTMLDivElement>(null);
   const profileWrapperRef = useRef<HTMLDivElement>(null);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+  const [todayDate, setTodayDate] = useState(() => new Date());
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setTodayDate(new Date());
+    }, 60_000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const formattedDate = useMemo(() => {
+    const raw = new Intl.DateTimeFormat('es-PE', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(todayDate);
+    return raw.charAt(0).toUpperCase() + raw.slice(1);
+  }, [todayDate]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -90,12 +112,11 @@ export const Header: React.FC = () => {
 
       {/* Top utility bar - fixed/sticky at top */}
       <div
-        className={`sticky top-0 z-50 min-h-[52px] px-4 md:px-10 lg:px-[80px] py-2 flex flex-wrap items-center justify-between gap-2 md:gap-3 border-b ${
-          highContrast ? 'bg-[#000000] border-[#ffd700]' : 'bg-[#1e1e1e] border-transparent'
-        }`}
+        className={`sticky top-0 z-50 min-h-[52px] px-4 md:px-10 lg:px-[80px] py-2 flex flex-wrap items-center justify-between gap-2 md:gap-3 border-b ${highContrast ? 'bg-[#000000] border-[#ffd700]' : 'bg-[#1e1e1e] border-transparent'
+          }`}
       >
         <p className="text-[12px] sm:text-[13px] text-white font-normal">
-          Lima • Martes, 6 de octubre de 2026
+          Lima • {formattedDate}
         </p>
 
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -124,8 +145,8 @@ export const Header: React.FC = () => {
             onClick={toggleHighContrast}
             aria-pressed={highContrast}
             className={`h-[44px] min-w-[44px] px-[14px] rounded-[6px] text-[14px] font-semibold cursor-pointer transition-colors flex items-center justify-center ${highContrast
-                ? 'bg-[#ffd700] border-2 border-[#ffd700] text-[#1e1e1e]'
-                : 'bg-[#1e1e1e] hover:bg-[#2d2d2d] border border-[#1e1e1e] hover:border-[#4b5563] text-white'
+              ? 'bg-[#ffd700] border-2 border-[#ffd700] text-[#1e1e1e]'
+              : 'bg-[#1e1e1e] hover:bg-[#2d2d2d] border border-[#1e1e1e] hover:border-[#4b5563] text-white'
               }`}
           >
             Contraste ◐
@@ -144,8 +165,8 @@ export const Header: React.FC = () => {
             }}
             aria-pressed={isReading}
             className={`h-[44px] min-w-[44px] px-[14px] rounded-[6px] text-[14px] font-semibold cursor-pointer transition-colors flex items-center gap-2 ${isReading
-                ? 'bg-[#d32f2f] border border-[#d32f2f] text-white'
-                : 'bg-[#1e1e1e] hover:bg-[#2d2d2d] border border-[#1e1e1e] hover:border-[#4b5563] text-white'
+              ? 'bg-[#d32f2f] border border-[#d32f2f] text-white'
+              : 'bg-[#1e1e1e] hover:bg-[#2d2d2d] border border-[#1e1e1e] hover:border-[#4b5563] text-white'
               }`}
           >
             <img src="/assets/459fb.svg" alt="" className="w-[20px] h-[20px]" />
@@ -158,8 +179,8 @@ export const Header: React.FC = () => {
             aria-label="Activar comandos por voz"
             title='Prueba decir: "Abrir Ica", "Activar contraste" o "Escuchar noticia"'
             className={`h-[44px] min-w-[44px] px-[14px] rounded-[6px] text-[14px] font-semibold cursor-pointer transition-colors flex items-center gap-2 ${isVoiceListening
-                ? 'bg-[#d32f2f] border border-[#ffd700] text-white'
-                : 'bg-[#1e1e1e] hover:bg-[#2d2d2d] border border-[#1e1e1e] hover:border-[#4b5563] text-white'
+              ? 'bg-[#d32f2f] border border-[#ffd700] text-white'
+              : 'bg-[#1e1e1e] hover:bg-[#2d2d2d] border border-[#1e1e1e] hover:border-[#4b5563] text-white'
               }`}
           >
             <img src="/assets/eb2ab.svg" alt="" className="w-[18px] h-[18px]" />
@@ -173,20 +194,19 @@ export const Header: React.FC = () => {
               onClick={() => setIsProfileMenuOpen((o) => !o)}
               aria-expanded={isProfileMenuOpen}
               aria-haspopup="menu"
-              className={`h-[44px] min-w-[44px] px-[14px] rounded-[6px] text-[14px] font-semibold cursor-pointer transition-colors flex items-center gap-1.5 ${
-                activeProfile !== 'normal'
+              className={`h-[44px] min-w-[44px] px-[14px] rounded-[6px] text-[14px] font-semibold cursor-pointer transition-colors flex items-center gap-1.5 ${activeProfile !== 'normal'
                   ? 'bg-[#ffd700] border border-[#ffd700] text-[#1e1e1e]'
                   : 'bg-[#1e1e1e] hover:bg-[#2d2d2d] border border-[#1e1e1e] hover:border-[#4b5563] text-white'
-              }`}
+                }`}
             >
               <span>
                 {activeProfile === 'baja-vision'
                   ? 'Baja Visión'
                   : activeProfile === 'lectura-facil'
-                  ? 'Lectura Fácil'
-                  : activeProfile === 'manos-libres'
-                  ? 'Manos Libres'
-                  : 'Perfiles ▾'}
+                    ? 'Lectura Fácil'
+                    : activeProfile === 'manos-libres'
+                      ? 'Manos Libres'
+                      : 'Perfiles ▾'}
               </span>
             </button>
 
@@ -194,11 +214,10 @@ export const Header: React.FC = () => {
               <div
                 role="menu"
                 aria-label="Perfiles adaptativos"
-                className={`absolute right-0 top-[48px] w-[240px] rounded-[8px] border shadow-xl z-50 overflow-hidden ${
-                  highContrast
+                className={`absolute right-0 top-[48px] w-[240px] rounded-[8px] border shadow-xl z-50 overflow-hidden ${highContrast
                     ? 'bg-[#121212] border-[#ffd700] text-white'
                     : 'bg-white border-[#dce0e6] text-[#111827]'
-                }`}
+                  }`}
               >
                 {(
                   [
@@ -219,11 +238,10 @@ export const Header: React.FC = () => {
                         applyAdaptiveProfile(item.id);
                         setIsProfileMenuOpen(false);
                       }}
-                      className={`w-full px-4 py-2.5 text-left border-b last:border-b-0 cursor-pointer transition-colors ${
-                        highContrast
+                      className={`w-full px-4 py-2.5 text-left border-b last:border-b-0 cursor-pointer transition-colors ${highContrast
                           ? `border-[#374151] ${isSelected ? 'bg-[#ffd700] text-[#000000]' : 'hover:bg-[#1e1e1e]'}`
                           : `border-[#edf2f8] ${isSelected ? 'bg-[#edf2f8] text-[#1a365d]' : 'hover:bg-[#f4f5f7]'}`
-                      }`}
+                        }`}
                     >
                       <p className="text-[13px] font-bold">{item.title}</p>
                       <p className={`text-[11px] ${isSelected && highContrast ? 'text-[#1e1e1e]' : highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
@@ -256,55 +274,71 @@ export const Header: React.FC = () => {
         </div>
       </div>
 
-      {voiceFeedback && (isVoiceListening || !voiceFeedback.startsWith('Escuchando')) && (
-        <div
-          role="status"
-          aria-live="polite"
-          className={`px-4 md:px-10 lg:px-[80px] py-2 text-[13px] font-medium flex items-center gap-2.5 border-b ${
-            highContrast
-              ? 'bg-[#121212] border-[#ffd700] text-[#ffd700]'
-              : 'bg-[#1a365d] border-[#1a365d] text-white'
-          }`}
-        >
-          <img src="/assets/eb2ab.svg" alt="" className="w-[16px] h-[16px] shrink-0" />
-          <span>{voiceFeedback}</span>
-        </div>
-      )}
+        { voiceFeedback && (isVoiceListening || !voiceFeedback.startsWith('Escuchando')) && (
+          <div
+            role="status"
+            aria-live="polite"
+            className={`px-4 md:px-10 lg:px-[80px] py-2 text-[13px] font-medium flex items-center gap-2.5 border-b ${highContrast
+                ? 'bg-[#121212] border-[#ffd700] text-[#ffd700]'
+                : 'bg-[#1a365d] border-[#1a365d] text-white'
+              }`}
+          >
+            <img src="/assets/eb2ab.svg" alt="" className="w-[16px] h-[16px] shrink-0" />
+            <span>{voiceFeedback}</span>
+          </div>
+        )}
 
       {/* Brand + Search + Regions */}
       <div
         className={`min-h-[116px] px-4 md:px-10 lg:px-[80px] py-4 flex flex-wrap items-center justify-between gap-4 lg:gap-6 transition-colors ${highContrast ? 'bg-[#1e1e1e]' : 'bg-white'
           }`}
       >
-        <button
-          type="button"
-          onClick={navigateToPortada}
-          className="flex flex-col items-start text-left cursor-pointer shrink-0 bg-transparent border-0 p-0 order-1"
-          aria-label="Ir a la portada de Diario Correo"
-        >
-          <span
-            className={`font-black italic leading-none text-[36px] sm:text-[44px] lg:text-[54px] tracking-tight ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'
-              }`}
+        <div className="flex items-center gap-3 sm:gap-4 shrink-0 order-1">
+          <button
+            type="button"
+            onClick={navigateToPortada}
+            className="flex flex-col items-start text-left cursor-pointer shrink-0 bg-transparent border-0 p-0"
+            aria-label="Ir a la portada de Diario Correo"
           >
-            CORREO
-          </span>
-          <span
-            className={`font-bold text-[9px] sm:text-[10px] tracking-[0.04em] mt-[3px] ${highContrast ? 'text-white' : 'text-[#111827]'
-              }`}
+            <span
+              className={`font-black italic leading-none text-[36px] sm:text-[44px] lg:text-[54px] tracking-tight ${highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'
+                }`}
+            >
+              CORREO
+            </span>
+            <span
+              className={`font-bold text-[9px] sm:text-[10px] tracking-[0.04em] mt-[3px] ${highContrast ? 'text-white' : 'text-[#111827]'
+                }`}
+            >
+              EL DIARIO DE LA GENTE
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsCorreoIAOpen(true)}
+            className={`hidden sm:inline-flex items-center gap-2 h-[42px] px-4 rounded-full border text-[13px] font-semibold cursor-pointer transition-all shadow-sm ${
+              highContrast
+                ? 'bg-[#121212] border-[#ffd700] text-[#ffd700] hover:bg-[#2d2d2d]'
+                : 'bg-[#f4f5f7] border-[#dce0e6] text-[#111827] hover:bg-[#edf2f8] hover:border-[#1a365d]'
+            }`}
           >
-            EL DIARIO DE LA GENTE
-          </span>
-        </button>
+            <span aria-hidden="true" className={highContrast ? 'text-[#ffd700]' : 'text-[#d32f2f]'}>
+              ✦
+            </span>
+            <span>Pregúntale a Correo IA</span>
+          </button>
+        </div>
 
         {/* Search box with dropdown */}
         <div ref={searchWrapperRef} className="relative w-full md:w-auto md:flex-1 md:max-w-[550px] order-3 md:order-2">
           <form
             onSubmit={handleSearchSubmit}
             className={`flex items-center gap-[12px] h-[50px] px-[16px] rounded-[6px] border transition-colors ${highContrast
-                ? 'bg-[#1e1e1e] border-[#bfc3ca]'
-                : isSearchDropdownOpen
-                  ? 'bg-white border-[#d32f2f] ring-1 ring-[#d32f2f]/20'
-                  : 'bg-white border-[#dce0e6]'
+              ? 'bg-[#1e1e1e] border-[#bfc3ca]'
+              : isSearchDropdownOpen
+                ? 'bg-white border-[#d32f2f] ring-1 ring-[#d32f2f]/20'
+                : 'bg-white border-[#dce0e6]'
               }`}
           >
             <img
@@ -321,14 +355,14 @@ export const Header: React.FC = () => {
               placeholder="Buscar noticias..."
               aria-label="Buscar noticias"
               className={`flex-1 min-w-0 bg-transparent border-0 outline-none text-[15px] ${highContrast
-                  ? 'text-white placeholder:text-[#d1d5db]'
-                  : 'text-[#111827] placeholder:text-[#596273]'
+                ? 'text-white placeholder:text-[#d1d5db]'
+                : 'text-[#111827] placeholder:text-[#596273]'
                 }`}
             />
             <kbd
               className={`hidden sm:inline-flex items-center px-[9px] py-[5px] rounded-[4px] text-[11px] font-medium border ${highContrast
-                  ? 'bg-[#121212] border-[#bfc3ca] text-white'
-                  : 'bg-[#edf2f8] border-[#dce0e6] text-[#596273]'
+                ? 'bg-[#121212] border-[#bfc3ca] text-white'
+                : 'bg-[#edf2f8] border-[#dce0e6] text-[#596273]'
                 }`}
             >
               Ctrl K
@@ -338,14 +372,14 @@ export const Header: React.FC = () => {
           {isSearchDropdownOpen && (
             <div
               className={`absolute left-0 right-0 top-[56px] rounded-[8px] border shadow-xl z-50 overflow-hidden ${highContrast
-                  ? 'bg-[#1e1e1e] border-[#bfc3ca]'
-                  : 'bg-white border-[#dce0e6]'
+                ? 'bg-[#1e1e1e] border-[#bfc3ca]'
+                : 'bg-white border-[#dce0e6]'
                 }`}
             >
               <div
                 className={`px-4 py-2.5 text-[11px] font-bold tracking-wider uppercase border-b ${highContrast
-                    ? 'text-[#ffd700] border-[#374151]'
-                    : 'text-[#596273] border-[#edf2f8]'
+                  ? 'text-[#ffd700] border-[#374151]'
+                  : 'text-[#596273] border-[#edf2f8]'
                   }`}
               >
                 BÚSQUEDAS SUGERIDAS
@@ -361,8 +395,8 @@ export const Header: React.FC = () => {
                       type="button"
                       onClick={() => navigateToSearch(item)}
                       className={`w-full px-4 py-3 flex items-center justify-between text-left text-[14px] cursor-pointer transition-colors ${highContrast
-                          ? 'text-white hover:bg-[#2d2d2d]'
-                          : 'text-[#111827] hover:bg-[#f4f5f7]'
+                        ? 'text-white hover:bg-[#2d2d2d]'
+                        : 'text-[#111827] hover:bg-[#f4f5f7]'
                         }`}
                     >
                       <span className="flex items-center gap-3">
@@ -386,30 +420,67 @@ export const Header: React.FC = () => {
           )}
         </div>
 
-        {/* Region button */}
-        <button
-          type="button"
-          onClick={() => setIsRegionModalOpen(true)}
-          className={`h-[44px] min-w-[44px] px-[12px] sm:px-[14px] rounded-[6px] border flex items-center gap-[8px] text-[13px] sm:text-[14px] font-semibold cursor-pointer transition-colors shrink-0 order-2 md:order-3 ${highContrast
+        {/* Region, Subscribe & Login buttons */}
+        <div className="flex items-center gap-2 shrink-0 order-2 md:order-3">
+          <button
+            type="button"
+            onClick={() => setIsRegionModalOpen(true)}
+            className={`h-[44px] min-w-[44px] px-[12px] rounded-[6px] border flex items-center gap-[8px] text-[13px] font-semibold cursor-pointer transition-colors shrink-0 ${highContrast
               ? 'bg-[#ffd700] border-[#ffd700] text-[#1e1e1e]'
               : 'bg-[#1a365d] hover:bg-[#142a4a] border-[#1a365d] text-white'
+              }`}
+          >
+            <img
+              src="/assets/fd0b7.svg"
+              alt=""
+              className={`w-[18px] h-[18px] ${highContrast ? 'invert' : ''}`}
+            />
+            <span>{activeRegion === 'Nacional' ? 'Ediciones ▾' : `${activeRegion} ▾`}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => openAuthModal('plans')}
+            className={`hidden lg:inline-flex h-[44px] px-4 rounded-full border items-center text-[13px] font-bold tracking-wide cursor-pointer transition-colors shrink-0 ${
+              highContrast
+                ? 'bg-[#1e1e1e] border-[#ffd700] text-[#ffd700] hover:bg-[#2d2d2d]'
+                : 'bg-[#edf2f8] border-[#1a365d]/30 text-[#1a365d] hover:bg-[#dce6f2]'
             }`}
-        >
-          <img
-            src="/assets/fd0b7.svg"
-            alt=""
-            className={`w-[20px] h-[20px] ${highContrast ? 'invert' : ''}`}
-          />
-          <span>{activeRegion === 'Nacional' ? 'Ediciones ▾' : `${activeRegion} ▾`}</span>
-        </button>
+          >
+            SUSCRÍBETE
+          </button>
+
+          <button
+            type="button"
+            onClick={() => openAuthModal('login')}
+            className={`h-[44px] min-w-[44px] px-4 rounded-full border flex items-center gap-2 text-[13px] font-semibold cursor-pointer transition-colors shrink-0 shadow-sm ${
+              isSubscriber
+                ? highContrast
+                  ? 'bg-[#ffd700] border-[#ffd700] text-[#000000]'
+                  : 'bg-[#111827] border-[#111827] text-white ring-2 ring-[#1a365d]/30'
+                : highContrast
+                ? 'bg-[#1e1e1e] border-white text-white hover:border-[#ffd700]'
+                : 'bg-[#111827] hover:bg-[#1f2937] border-[#111827] text-white'
+            }`}
+          >
+            <span aria-hidden="true">◉</span>
+            <span>
+              {user
+                ? isSubscriber
+                  ? 'Suscriptor'
+                  : user.name.split(' ')[0]
+                : 'Inicia sesión'}
+            </span>
+          </button>
+        </div>
       </div>
 
       {/* Sections Nav */}
       <nav
         aria-label="Secciones principales"
         className={`min-h-[52px] px-4 md:px-10 lg:px-[80px] border-t border-b flex items-center gap-5 sm:gap-[28px] overflow-x-auto no-scrollbar ${highContrast
-            ? 'bg-[#1e1e1e] border-[#bfc3ca]'
-            : 'bg-white border-[#dce0e6]'
+          ? 'bg-[#1e1e1e] border-[#bfc3ca]'
+          : 'bg-white border-[#dce0e6]'
           }`}
       >
         {SECTIONS.map((sec) => {
@@ -420,12 +491,12 @@ export const Header: React.FC = () => {
               type="button"
               onClick={() => navigateToSection(sec)}
               className={`h-[56px] flex items-center whitespace-nowrap text-[14px] cursor-pointer transition-colors border-b-[3px] shrink-0 bg-transparent ${isActive
-                  ? highContrast
-                    ? 'border-[#ffd700] text-[#ffd700] font-bold'
-                    : 'border-[#d32f2f] text-[#d32f2f] font-bold'
-                  : highContrast
-                    ? 'border-transparent text-[#ffd700] font-medium hover:text-white'
-                    : 'border-transparent text-[#1a365d] font-medium hover:text-[#d32f2f]'
+                ? highContrast
+                  ? 'border-[#ffd700] text-[#ffd700] font-bold'
+                  : 'border-[#d32f2f] text-[#d32f2f] font-bold'
+                : highContrast
+                  ? 'border-transparent text-[#ffd700] font-medium hover:text-white'
+                  : 'border-transparent text-[#1a365d] font-medium hover:text-[#d32f2f]'
                 }`}
             >
               {sec}

@@ -4,6 +4,8 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { RegionModal } from './components/RegionModal';
 import { VideoModal } from './components/VideoModal';
+import { AuthModal } from './components/AuthModal';
+import { CorreoIAModal } from './components/CorreoIAModal';
 import { PortadaPage } from './pages/PortadaPage';
 import { SeccionPage } from './pages/SeccionPage';
 import { ArticuloPage } from './pages/ArticuloPage';
@@ -11,7 +13,7 @@ import { PodcastsPage } from './pages/PodcastsPage';
 import { BusquedaPage } from './pages/BusquedaPage';
 
 const AppShell: React.FC = () => {
-  const { route, highContrast } = useApp();
+  const { route, highContrast, setIsCorreoIAOpen } = useApp();
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -87,6 +89,25 @@ const AppShell: React.FC = () => {
       <Footer />
       <RegionModal />
       <VideoModal />
+      <AuthModal />
+      <CorreoIAModal />
+
+      {/* Floating Correo IA pill button */}
+      <button
+        type="button"
+        onClick={() => setIsCorreoIAOpen(true)}
+        aria-label="Abrir asistente Pregúntale a Correo IA"
+        className={`fixed bottom-5 right-5 z-40 h-[48px] px-5 rounded-full border shadow-lg flex items-center gap-2 text-[14px] font-semibold cursor-pointer transition-transform hover:scale-[1.03] ${
+          highContrast
+            ? 'bg-[#ffd700] border-[#ffd700] text-[#000000]'
+            : 'bg-white border-[#dce0e6] text-[#111827] hover:border-[#1a365d]'
+        }`}
+      >
+        <span aria-hidden="true" className={highContrast ? 'text-[#000000]' : 'text-[#d32f2f]'}>
+          ✦
+        </span>
+        <span>Pregúntale a Correo IA</span>
+      </button>
     </div>
   );
 };

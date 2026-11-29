@@ -139,24 +139,23 @@ export const RegionModal: React.FC = () => {
               </h3>
               <div className="flex flex-col gap-2">
                 {macro.regions.map((region) => {
-                  const isSelected = activeRegion === region || (activeRegion === 'Nacional' && region === 'La Libertad');
                   const isTrulyActive = activeRegion === region;
                   return (
                     <button
                       key={region}
                       type="button"
                       onClick={() => setActiveRegion(region)}
-                      className={`h-[42px] px-4 rounded-[6px] border text-left text-[0.875rem] flex items-center justify-between cursor-pointer transition-colors ${isTrulyActive || isSelected
+                      className={`h-[42px] px-4 rounded-[6px] border text-left text-[0.875rem] flex items-center justify-between cursor-pointer transition-colors ${isTrulyActive
                           ? highContrast
                             ? 'border-[#ffd700] bg-[#121212] text-[#ffd700] font-semibold'
                             : 'border-[#d32f2f] bg-white text-[#d32f2f] font-semibold'
                           : highContrast
                             ? 'border-[#374151] bg-[#1e1e1e] text-white hover:border-[#ffd700]'
-                            : 'border-[#dce0e6] bg-white text-[#111827] hover:border-[#1a365d]'
+                            : 'border-[#dce0e6] bg-white text-[#111827] hover:border-[#d32f2f] hover:text-[#d32f2f]'
                         }`}
                     >
                       <span>{region}</span>
-                      {(isTrulyActive || isSelected) && <span aria-hidden="true">→</span>}
+                      {isTrulyActive && <span aria-hidden="true">→</span>}
                     </button>
                   );
                 })}

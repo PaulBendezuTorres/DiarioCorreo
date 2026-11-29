@@ -4,6 +4,21 @@ import { executeVoiceCommand } from '../utils/voiceCommands';
 
 export type PageRoute = 'portada' | 'seccion' | 'articulo' | 'podcasts' | 'busqueda';
 export type AdaptiveProfile = 'normal' | 'baja-vision' | 'lectura-facil' | 'manos-libres';
+export type SubscriptionPlan = 'free' | 'monthly' | 'annual';
+
+export interface UserAccount {
+  name: string;
+  email: string;
+  plan: SubscriptionPlan;
+}
+
+export const FREE_DAILY_AI_LIMIT = 2;
+const USER_STORAGE_KEY = 'correo_user_v1';
+const QUOTA_STORAGE_KEY = 'correo_ai_quota_v1';
+
+function getTodayKey(): string {
+  return new Date().toISOString().slice(0, 10);
+}
 
 interface AppContextType {
   route: PageRoute;
@@ -28,6 +43,19 @@ interface AppContextType {
   easyReadMode: boolean;
   activeProfile: AdaptiveProfile;
   savedIds: string[];
+  user: UserAccount | null;
+  isSubscriber: boolean;
+  isAuthModalOpen: boolean;
+  authModalMode: 'login' | 'plans';
+  isCorreoIAOpen: boolean;
+  aiQuotaRemaining: number;
+  setIsAuthModalOpen: (open: boolean) => void;
+  openAuthModal: (mode: 'login' | 'plans') => void;
+  setIsCorreoIAOpen: (open: boolean) => void;
+  loginUser: (name: string, email: string, plan: SubscriptionPlan) => void;
+  logoutUser: () => void;
+  upgradePlan: (plan: SubscriptionPlan) => void;
+  consumeAiQuota: (articleId: string) => boolean;
   navigateToPortada: () => void;
   navigateToSection: (section: SectionName) => void;
   navigateToArticle: (article: ArticleItem) => void;
@@ -76,6 +104,93 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [easyReadMode, setEasyReadMode] = useState<boolean>(false);
   const [activeProfile, setActiveProfile] = useState<AdaptiveProfile>('normal');
   const [savedIds, setSavedIds] = useState<string[]>([]);
+  const [user, setUser] = useState<UserAccount | null>(() => {
+    try {
+      const raw = localStorage.getItem(USER_STORAGE_KEY);
+      return raw ? (JSON.parse(raw) as UserAccount) : null;
+    } catch {
+      return null;
+    }
+  });
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
+  const [authModalMode, setAuthModalMode] = useState<'login' | 'plans'>('login');
+  const [isCorreoIAOpen, setIsCorreoIAOpen] = useState<boolean>(false);
+
+  const openAuthModal = useCallback((mode: 'login' | 'plans') => {
+    setAuthModalMode(mode);
+    setIsAuthModalOpen(true);
+  }, []);
+  const [usedAiIdsToday, setUsedAiIdsToday] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem(QUOTA_STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw) as { date: string; usedIds: string[] };
+      return parsed.date === getTodayKey() && Array.isArray(parsed.usedIds) ? parsed.usedIds : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const isSubscriber = user?.plan === 'monthly' || user?.plan === 'annual';
+  const aiQuotaRemaining = isSubscriber
+    ? 999
+    : Math.max(0, FREE_DAILY_AI_LIMIT - usedAiIdsToday.length);
+
+  const loginUser = useCallback((name: string, email: string, plan: SubscriptionPlan) => {
+    const nextUser: UserAccount = { name: name.trim() || 'Lector Correo', email: email.trim(), plan };
+    setUser(nextUser);
+    try {
+      localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(nextUser));
+    } catch {
+      // ignore storage errors
+    }
+    setIsAuthModalOpen(false);
+  }, []);
+
+  const logoutUser = useCallback(() => {
+    setUser(null);
+    try {
+      localStorage.removeItem(USER_STORAGE_KEY);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const upgradePlan = useCallback(
+    (plan: SubscriptionPlan) => {
+      const nextUser: UserAccount = user
+        ? { ...user, plan }
+        : { name: 'Suscriptor Correo', email: 'suscriptor@diariocorreo.pe', plan };
+      setUser(nextUser);
+      try {
+        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(nextUser));
+      } catch {
+        // ignore storage errors
+      }
+      setIsAuthModalOpen(false);
+    },
+    [user]
+  );
+
+  const consumeAiQuota = useCallback(
+    (articleId: string): boolean => {
+      if (isSubscriber) return true;
+      if (usedAiIdsToday.includes(articleId)) return true;
+      if (usedAiIdsToday.length >= FREE_DAILY_AI_LIMIT) return false;
+      const updated = [...usedAiIdsToday, articleId];
+      setUsedAiIdsToday(updated);
+      try {
+        localStorage.setItem(
+          QUOTA_STORAGE_KEY,
+          JSON.stringify({ date: getTodayKey(), usedIds: updated })
+        );
+      } catch {
+        // ignore storage errors
+      }
+      return true;
+    },
+    [isSubscriber, usedAiIdsToday]
+  );
 
   const readingTimerRef = useRef<number | null>(null);
   const clockTimerRef = useRef<number | null>(null);
@@ -438,6 +553,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         easyReadMode,
         activeProfile,
         savedIds,
+        user,
+        isSubscriber,
+        isAuthModalOpen,
+        authModalMode,
+        isCorreoIAOpen,
+        aiQuotaRemaining,
+        setIsAuthModalOpen,
+        openAuthModal,
+        setIsCorreoIAOpen,
+        loginUser,
+        logoutUser,
+        upgradePlan,
+        consumeAiQuota,
         navigateToPortada,
         navigateToSection,
         navigateToArticle,
