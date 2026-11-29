@@ -285,7 +285,7 @@ export const AuthModal: React.FC = () => {
                     features: [
                       'WCAG 2.1, Alto Contraste y Voz',
                       `${FREE_DAILY_AI_LIMIT} consultas Correo IA al día`,
-                      'Caché local sin consumo extra',
+                      'Acceso rápido a notas ya resumidas',
                     ],
                   },
                   {

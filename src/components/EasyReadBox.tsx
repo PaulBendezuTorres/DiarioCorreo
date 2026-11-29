@@ -143,10 +143,10 @@ export const EasyReadBox: React.FC<EasyReadBoxProps> = ({ article }) => {
             {summary && (
               <span className={`text-[0.6875rem] ${highContrast ? 'text-[#d1d5db]' : 'text-[#596273]'}`}>
                 {summary.source === 'gemini'
-                  ? 'Generado con Correo IA (Gemini)'
+                  ? 'Generado con Correo IA'
                   : summary.source === 'cache'
-                    ? 'Desde caché local (S/ 0)'
-                    : 'Correo IA local'}
+                    ? 'Resumen listo · Correo IA'
+                    : 'Lectura fácil · Correo IA'}
               </span>
             )}
           </div>
@@ -154,7 +154,7 @@ export const EasyReadBox: React.FC<EasyReadBoxProps> = ({ article }) => {
           {quotaBlocked ? (
             <div className="flex flex-col gap-3">
               <p className="text-[0.9375rem] leading-[1.5]">
-                Alcanzaste el límite diario de <strong>{FREE_DAILY_AI_LIMIT} resúmenes gratuitos</strong> con Correo IA para controlar el consumo de API. Suscríbete desde <strong>S/ 9.90/mes</strong> o <strong>S/ 99.00/año</strong> para resúmenes ilimitados y preguntas en vivo.
+                Alcanzaste el límite diario de <strong>{FREE_DAILY_AI_LIMIT} resúmenes gratuitos</strong> con Correo IA. Suscríbete desde <strong>S/ 9.90/mes</strong> o <strong>S/ 99.00/año</strong> para resúmenes ilimitados y preguntas en vivo.
               </p>
               <div>
                 <button
