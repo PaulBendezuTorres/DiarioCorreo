@@ -169,7 +169,7 @@ export const Header: React.FC = () => {
               : 'bg-[#1e1e1e] hover:bg-[#2d2d2d] border border-[#1e1e1e] hover:border-[#4b5563] text-white'
               }`}
           >
-            <img src="/assets/459fb.svg" alt="" className="w-[20px] h-[20px]" />
+            <img src="./assets/459fb.svg" alt="" className="w-[20px] h-[20px]" />
             <span>{isReading ? 'Detener' : 'Escuchar'}</span>
           </button>
           <button
@@ -183,7 +183,7 @@ export const Header: React.FC = () => {
               : 'bg-[#1e1e1e] hover:bg-[#2d2d2d] border border-[#1e1e1e] hover:border-[#4b5563] text-white'
               }`}
           >
-            <img src="/assets/eb2ab.svg" alt="" className="w-[18px] h-[18px]" />
+            <img src="./assets/eb2ab.svg" alt="" className="w-[18px] h-[18px]" />
             <span>{isVoiceListening ? 'Detener voz' : 'Voz'}</span>
           </button>
 
@@ -283,7 +283,7 @@ export const Header: React.FC = () => {
                 : 'bg-[#1a365d] border-[#1a365d] text-white'
               }`}
           >
-            <img src="/assets/eb2ab.svg" alt="" className="w-[16px] h-[16px] shrink-0" />
+            <img src="./assets/eb2ab.svg" alt="" className="w-[16px] h-[16px] shrink-0" />
             <span>{voiceFeedback}</span>
           </div>
         )}
@@ -342,7 +342,7 @@ export const Header: React.FC = () => {
               }`}
           >
             <img
-              src="/assets/f70bb.svg"
+              src="./assets/f70bb.svg"
               alt=""
               className={`w-[20px] h-[20px] shrink-0 ${highContrast ? 'invert' : ''}`}
             />
@@ -401,14 +401,14 @@ export const Header: React.FC = () => {
                     >
                       <span className="flex items-center gap-3">
                         <img
-                          src="/assets/f70bb.svg"
+                          src="./assets/f70bb.svg"
                           alt=""
                           className={`w-[16px] h-[16px] opacity-60 ${highContrast ? 'invert' : ''}`}
                         />
                         <span>{item}</span>
                       </span>
                       <img
-                        src="/assets/4b88a.svg"
+                        src="./assets/4b88a.svg"
                         alt=""
                         className={`w-[16px] h-[16px] opacity-60 ${highContrast ? 'invert' : ''}`}
                       />
@@ -431,7 +431,7 @@ export const Header: React.FC = () => {
               }`}
           >
             <img
-              src="/assets/fd0b7.svg"
+              src="./assets/fd0b7.svg"
               alt=""
               className={`w-[18px] h-[18px] ${highContrast ? 'invert' : ''}`}
             />

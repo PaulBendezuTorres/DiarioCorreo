@@ -102,7 +102,7 @@ export const EasyReadBox: React.FC<EasyReadBoxProps> = ({ article }) => {
             }`}
         >
           <img
-            src="/assets/aca10.svg"
+            src="./assets/aca10.svg"
             alt=""
             className={`w-[16px] h-[16px] ${isOpen
                 ? highContrast

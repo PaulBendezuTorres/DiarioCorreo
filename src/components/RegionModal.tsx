@@ -107,7 +107,7 @@ export const RegionModal: React.FC = () => {
         >
           <div className="flex items-center gap-2.5 text-[0.8125rem] font-medium">
             <img
-              src="/assets/86410.svg"
+              src="./assets/86410.svg"
               alt=""
               className={`w-[18px] h-[18px] ${highContrast ? 'invert' : ''}`}
             />

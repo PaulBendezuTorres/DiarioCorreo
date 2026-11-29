@@ -144,7 +144,7 @@ export const ArticuloPage: React.FC = () => {
               }`}
           >
             <img
-              src="/assets/e5422.svg"
+              src="./assets/e5422.svg"
               alt=""
               className={`w-[16px] h-[16px] ${highContrast && !isSaved ? 'invert' : ''}`}
             />
@@ -160,7 +160,7 @@ export const ArticuloPage: React.FC = () => {
               }`}
           >
             <img
-              src="/assets/749b3.svg"
+              src="./assets/749b3.svg"
               alt=""
               className={`w-[16px] h-[16px] ${highContrast ? 'invert' : ''}`}
             />
@@ -256,7 +256,7 @@ export const ArticuloPage: React.FC = () => {
             <div className="relative h-[180px] w-full overflow-hidden">
               <img src={VIDEO_FEATURE.image} alt={VIDEO_FEATURE.title} className="w-full h-full object-cover" />
               <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[48px] h-[48px] rounded-full bg-white flex items-center justify-center shadow">
-                <img src="/assets/79f89.svg" alt="" className="w-[20px] h-[20px]" />
+                <img src="./assets/79f89.svg" alt="" className="w-[20px] h-[20px]" />
               </div>
               <span className="absolute bottom-[10px] right-[10px] bg-[#111827]/75 text-white text-[0.6875rem] px-2 py-0.5 rounded">
                 {VIDEO_FEATURE.videoDuration}

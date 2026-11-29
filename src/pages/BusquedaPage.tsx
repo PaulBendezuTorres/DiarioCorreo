@@ -115,7 +115,7 @@ export const BusquedaPage: React.FC = () => {
                 <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
                 {item.type === 'video' && (
                   <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[40px] h-[40px] rounded-full bg-white flex items-center justify-center shadow">
-                    <img src="/assets/79f89.svg" alt="" className="w-[16px] h-[16px]" />
+                    <img src="./assets/79f89.svg" alt="" className="w-[16px] h-[16px]" />
                   </div>
                 )}
               </div>
@@ -146,7 +146,7 @@ export const BusquedaPage: React.FC = () => {
                 }`}
             >
               <div className="w-full sm:w-[220px] h-[140px] rounded-[8px] bg-[#1a365d] text-white flex flex-col items-center justify-center gap-2 shrink-0">
-                <img src="/assets/eb2ab.svg" alt="" className="w-[20px] h-[20px]" />
+                <img src="./assets/eb2ab.svg" alt="" className="w-[20px] h-[20px]" />
                 <span className={`font-black italic text-[1.375rem] ${highContrast ? 'text-[#ffd700]' : 'text-white'}`}>
                   CORREO
                 </span>

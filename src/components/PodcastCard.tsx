@@ -34,7 +34,7 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-[8px]">
           <img
-            src="/assets/eb2ab.svg"
+            src="./assets/eb2ab.svg"
             alt=""
             className="w-[20px] h-[20px]"
           />
@@ -69,7 +69,7 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({
           }`}
         >
           <img
-            src="/assets/86d8d.svg"
+            src="./assets/86d8d.svg"
             alt=""
             className={`w-[20px] h-[20px] transition-transform ${showTranscript ? 'rotate-180' : ''}`}
           />
@@ -142,7 +142,7 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({
               }`}
             >
               <img
-                src="/assets/5d61a.svg"
+                src="./assets/5d61a.svg"
                 alt=""
                 className={`w-[14px] h-[14px] ${highContrast ? 'invert' : ''}`}
               />

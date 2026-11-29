@@ -88,7 +88,7 @@ export const PodcastsPage: React.FC = () => {
             <span className={`font-black italic text-[1.75rem] leading-none ${highContrast ? 'text-[#ffd700]' : 'text-white'}`}>
               CORREO
             </span>
-            <img src="/assets/eb2ab.svg" alt="" className="w-[24px] h-[24px]" />
+            <img src="./assets/eb2ab.svg" alt="" className="w-[24px] h-[24px]" />
           </div>
 
           <div className="flex flex-col gap-5 my-8">
@@ -241,7 +241,7 @@ export const PodcastsPage: React.FC = () => {
                 </div>
 
                 <div className="hidden sm:flex items-center gap-2">
-                  <img src="/assets/459fb.svg" alt="Volumen" className="w-[18px] h-[18px]" />
+                  <img src="./assets/459fb.svg" alt="Volumen" className="w-[18px] h-[18px]" />
                   <input
                     type="range"
                     min={0}
@@ -266,7 +266,7 @@ export const PodcastsPage: React.FC = () => {
       >
         <div className="flex items-center gap-2.5 text-[0.875rem]">
           <img
-            src="/assets/aca10.svg"
+            src="./assets/aca10.svg"
             alt=""
             className={`w-[18px] h-[18px] ${highContrast ? 'invert' : ''}`}
           />
@@ -288,7 +288,7 @@ export const PodcastsPage: React.FC = () => {
             }`}
           >
             <img
-              src="/assets/e5422.svg"
+              src="./assets/e5422.svg"
               alt=""
               className={`w-[16px] h-[16px] ${highContrast && !isSaved ? 'invert' : ''}`}
             />
@@ -305,7 +305,7 @@ export const PodcastsPage: React.FC = () => {
             }`}
           >
             <img
-              src="/assets/749b3.svg"
+              src="./assets/749b3.svg"
               alt=""
               className={`w-[16px] h-[16px] ${highContrast ? 'invert' : ''}`}
             />
@@ -443,7 +443,7 @@ export const PodcastsPage: React.FC = () => {
             }`}
           >
             <img
-              src="/assets/5d61a.svg"
+              src="./assets/5d61a.svg"
               alt=""
               className={`w-[14px] h-[14px] ${highContrast ? 'invert' : ''}`}
             />
